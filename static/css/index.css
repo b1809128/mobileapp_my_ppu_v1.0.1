@@ -1,0 +1,10 @@
+
+/* Profile Modal Responsiveness */
+.profile-modal-body {
+    grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 768px) {
+    .profile-modal-body {
+        grid-template-columns: 1fr;
+    }
+}

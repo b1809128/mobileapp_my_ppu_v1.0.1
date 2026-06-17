@@ -1,0 +1,322 @@
+[
+    {
+        "code": "VB.LLCT01",
+        "name": "Đường lối cách mạng của Đảng Cộng sản Việt Nam về ANTT",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.LLCT",
+        "semester": "I"
+    },
+    {
+        "code": "VB.QS02",
+        "name": "Võ thuật CAND",
+        "credits": 4,
+        "hours": 84,
+        "department": "K.CSVT",
+        "semester": "I"
+    },
+    {
+        "code": "VB.LLCT02",
+        "name": "Phương pháp nghiên cứu khoa học",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.LLCT",
+        "semester": "I"
+    },
+    {
+        "code": "VB.TL01",
+        "name": "Tâm lý học đại cương và tâm lý học xã hội",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.LLCT",
+        "semester": "I"
+    },
+    {
+        "code": "VB.NN",
+        "name": "Ngoại ngữ",
+        "credits": 4,
+        "hours": 102,
+        "department": "K.NN-TH",
+        "semester": "I"
+    },
+    {
+        "code": "VB.TH02",
+        "name": "Tin học ứng dụng (HP Tự chọn)",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.NN-TH",
+        "semester": "I"
+    },
+    {
+        "code": "VB.TH01",
+        "name": "Tin học",
+        "credits": 2,
+        "hours": 51,
+        "department": "K.NN-TH",
+        "semester": "I"
+    },
+    {
+        "code": "VB.NVCB01",
+        "name": "Lịch sử truyền thống và xây dựng lực lượng CAND",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.NVCB",
+        "semester": "II"
+    },
+    {
+        "code": "VB.QS01",
+        "name": "Giáo dục quốc phòng",
+        "credits": 2,
+        "hours": 84,
+        "department": "K.CSVT",
+        "semester": "II"
+    },
+    {
+        "code": "VB.PL01",
+        "name": "Luật Hình sự",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.Luật",
+        "semester": "II"
+    },
+    {
+        "code": "VB.PL02",
+        "name": "Luật Tố tụng hình sự",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.Luật",
+        "semester": "II"
+    },
+    {
+        "code": "VB.NVCB03",
+        "name": "Tội phạm học",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.NVCB",
+        "semester": "II"
+    },
+    {
+        "code": "VB.NVCB04",
+        "name": "Nghiệp vụ cơ bản của lực lượng CSND",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.NVCB",
+        "semester": "II"
+    },
+    {
+        "code": "VB.QS02",
+        "name": "Võ thuật CAND",
+        "credits": 2,
+        "hours": 84,
+        "department": "K.CSVT",
+        "semester": "II"
+    },
+    {
+        "code": "VB.KSNV",
+        "name": "Những vấn đề cơ bản về kỹ thuật hình sự",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.KTHS",
+        "semester": "II"
+    },
+    {
+        "code": "VB.TSNV",
+        "name": "Những vấn đề cơ bản về hoạt động nghiệp vụ trinh sát cảnh sát",
+        "credits": 2,
+        "hours": 39,
+        "department": "HS/KT/MT",
+        "semester": "II"
+    },
+    {
+        "code": "VB.GTNV",
+        "name": "Luật Giao thông và những vấn đề cơ bản về quản lý TTATGT",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.CSGT",
+        "semester": "II"
+    },
+    {
+        "code": "VB.VTrNV",
+        "name": "Phòng, chống bạo loạn, khủng bố",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.CSVT",
+        "semester": "II"
+    },
+    {
+        "code": "AUTO_II_02",
+        "name": "Học phần tự chọn (Kiến thức giáo dục chuyên nghiệp)",
+        "credits": 2,
+        "hours": 39,
+        "department": "Khác",
+        "semester": "II"
+    },
+    {
+        "code": "AUTO_II_03",
+        "name": "Học phần tự chọn (Kiến thức giáo dục chuyên nghiệp)",
+        "credits": 2,
+        "hours": 39,
+        "department": "Khác",
+        "semester": "II"
+    },
+    {
+        "code": "VB.TL04",
+        "name": "Tâm lý học tội phạm và tâm lý hoạt động ĐTHS",
+        "credits": 2,
+        "hours": 42,
+        "department": "K.LLCT",
+        "semester": "III"
+    },
+    {
+        "code": "VB.THANV",
+        "name": "Những vấn đề cơ bản về quản lý tạm giữ, tạm giam",
+        "credits": 2,
+        "hours": 42,
+        "department": "K.THAHS",
+        "semester": "III"
+    },
+    {
+        "code": "VB.QLNV",
+        "name": "Những vấn đề cơ bản quản lý  hành chính về an ninh trật tự",
+        "credits": 2,
+        "hours": 42,
+        "department": "K.QLHC",
+        "semester": "III"
+    },
+    {
+        "code": "VB.ĐT01",
+        "name": "Lý luận chung về điều tra hình sự",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. NV ĐTHS",
+        "semester": "III"
+    },
+    {
+        "code": "VB.ĐT02",
+        "name": "Lý luận chung về chiến thuật điều tra hình sự",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. NV ĐTHS",
+        "semester": "III"
+    },
+    {
+        "code": "VB.ĐT03",
+        "name": "Bắt, giữ người phạm tội",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. NV ĐTHS",
+        "semester": "III"
+    },
+    {
+        "code": "VB.ĐT04",
+        "name": "Khám xét; thu giữ, bảo quản và xử lý vật chứng",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. NV ĐTHS",
+        "semester": "III"
+    },
+    {
+        "code": "VB.ĐT05",
+        "name": "Hỏi cung bị can, lấy lời khai, đối chất",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. NV ĐTHS",
+        "semester": "III"
+    },
+    {
+        "code": "VB.ĐT06",
+        "name": "Nhận dạng, thực nghiệm điều tra, trưng cầu giám định",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. NV ĐTHS",
+        "semester": "III"
+    },
+    {
+        "code": "VB.ĐT07",
+        "name": "Đặc tình trại tạm giam phục vụ điều tra hình sự; Hồ sơ và kết luận điều tra vụ án hình sự",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. NV ĐTHS",
+        "semester": "III"
+    },
+    {
+        "code": "VB.ĐT08",
+        "name": "Điều tra các tội phạm xâm phạm tính mạng, sức khoẻ, nhân phẩm và danh dự của của người",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. NV ĐTHS",
+        "semester": "III"
+    },
+    {
+        "code": "VB.ĐT09",
+        "name": "Điều tra các tội phạm xâm phạm sở hữu",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. NV ĐTHS",
+        "semester": "IV"
+    },
+    {
+        "code": "VB.ĐT10",
+        "name": "Điều tra các tội phạm xâm phạm an toàn công cộng, trật tự công cộng",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. NV ĐTHS",
+        "semester": "IV"
+    },
+    {
+        "code": "VB.ĐT11",
+        "name": "Điều tra các tội phạm trong lĩnh vực sản xuất, kinh doanh thương mại, thuế, tài chính, ngân hàng",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. NV ĐTHS",
+        "semester": "IV"
+    },
+    {
+        "code": "VB.ĐT12",
+        "name": "Điều tra các tội phạm sản xuất, tàng trữ, vận chuyển, mua bán trái phép chất ma tuý; tổ chức sử dụng trái phép chất ma tuý",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. NV ĐTHS",
+        "semester": "IV"
+    },
+    {
+        "code": "VB.ĐT13",
+        "name": "Điều tra các tội phạm về chức vụ",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. NV ĐTHS",
+        "semester": "IV"
+    },
+    {
+        "code": "AUTO_IV_04",
+        "name": "Học phần tự chọn (Kiến thức ngành)",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. NV ĐTHS",
+        "semester": "IV"
+    },
+    {
+        "code": "AUTO_IV_05",
+        "name": "Học phần tự chọn (Kiến thức ngành)",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. NV ĐTHS",
+        "semester": "IV"
+    },
+    {
+        "code": "AUTO_Tốt nghiệp_06",
+        "name": "Thực tập tốt nghiệp (10 tuần)",
+        "credits": 3,
+        "hours": 0,
+        "department": "Khác",
+        "semester": "Tốt nghiệp"
+    },
+    {
+        "code": "AUTO_Tốt nghiệp_07",
+        "name": "Đồ án, khoá luận tốt nghiệp hoặc thi tốt nghiệp",
+        "credits": 3,
+        "hours": 0,
+        "department": "Khác",
+        "semester": "Tốt nghiệp"
+    }
+]

@@ -1,0 +1,222 @@
+    <!-- 1.5. MÀN HÌNH TRANG CHỦ (QUICK HUB SCREEN) -->
+    <div id="quick-hub-screen" class="screen">
+        <div class="hub-container">
+
+            <!-- Welcome + Announcements Card -->
+            <div class="card welcome-announcement-card" style="margin-bottom: 14px; padding: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 180px;">
+                        <h2 style="font-size: 17px; font-weight: 800; color: var(--brand-green-dark); margin: 0; font-family: var(--font-title);">TRUNG TÂM PPU</h2>
+                        <p style="margin: 6px 0 0; color: var(--ink-secondary); font-size: 13px; line-height: 1.5;">
+                            Xin chào, đ/c <strong id="hub-student-name" style="color: var(--brand-green-dark)">...</strong>!
+                        </p>
+                    </div>
+                    <button id="toggle-public-announcements" class="announcement-toggle-btn">
+                        <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                        </svg>
+                        <span>Thông báo</span>
+                        <span id="announcements-toggle-icon" style="font-size: 10px;">▼</span>
+                    </button>
+                </div>
+                <!-- Collapsible announcements -->
+                <div id="public-announcements-list" style="display: none; border-top: 1px solid var(--border); padding-top: 14px; margin-top: 12px; flex-direction: column; gap: 8px;">
+                    <div class="empty-state" style="padding: 20px 0;">Đang tải thông báo...</div>
+                </div>
+            </div>
+
+            <!-- Progress Widget -->
+            <div class="mobile-today-widget" id="mobile-today-widget">
+                <div class="widget-header">
+                    <h4>📊 TỔNG QUAN TIẾN TRÌNH HỌC TẬP</h4>
+                </div>
+                <div class="widget-body">
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Tín chỉ tích lũy</span>
+                            <strong id="mobile-progress-text">0/84 TC (0%)</strong>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill-bar" id="mobile-progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="gpa-quick-stat">
+                        <div class="stat-box">
+                            <span class="stat-label">GPA Tích lũy</span>
+                            <strong id="mobile-gpa-text">0.00</strong>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Xếp loại</span>
+                            <strong id="mobile-standing-text">Chưa rõ</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hub Menu Grid -->
+            <div class="hub-grid">
+                <!-- Kế hoạch Học tập -->
+                <div class="hub-card card card-tap" id="hub-card-study-plan">
+                    <div class="hub-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        </svg>
+                    </div>
+                    <div class="hub-card-content">
+                        <h3>Kế hoạch Học tập</h3>
+                        <p>Theo dõi chương trình 84 tín chỉ, quản lý trạng thái từng học phần.</p>
+                        <div class="hub-card-badge-row">
+                            <span class="hub-badge tag-green">Tiến độ: <span id="hub-percent-val">0%</span></span>
+                            <span class="hub-badge tag-gray">TC: <span id="hub-credits-val">0</span>/84</span>
+                        </div>
+                    </div>
+                    <div class="hub-card-action">Vào quản lý →</div>
+                </div>
+
+                <!-- Lịch thi -->
+                <div class="hub-card card card-tap" id="hub-card-exams">
+                    <div class="hub-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </div>
+                    <div class="hub-card-content">
+                        <h3>Lịch thi sắp tới</h3>
+                        <p>Tra cứu lịch thi, phòng thi và ca thi theo từng lớp học.</p>
+                        <div class="hub-card-badge-row">
+                            <span class="hub-badge tag-green">Mới cập nhật</span>
+                        </div>
+                    </div>
+                    <div class="hub-card-action">Tra cứu →</div>
+                </div>
+
+                <!-- Kết quả & Điểm số -->
+                <div class="hub-card card card-tap" id="hub-card-study-results">
+                    <div class="hub-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                    </div>
+                    <div class="hub-card-content">
+                        <h3>Kết quả & Điểm GPA</h3>
+                        <p>Tra cứu GPA tích lũy, giả lập điểm mục tiêu và xếp loại học lực.</p>
+                        <div class="hub-card-badge-row">
+                            <span class="hub-badge tag-green">GPA: <span id="hub-gpa-val">0.00</span></span>
+                            <span class="hub-badge tag-gray"><span id="hub-standing-badge">Chưa tích lũy</span></span>
+                        </div>
+                    </div>
+                    <div class="hub-card-action">Xem điểm →</div>
+                </div>
+
+                <!-- Đoàn Thanh niên -->
+                <div class="hub-card card card-tap" id="hub-card-youth">
+                    <div class="hub-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <div class="hub-card-content">
+                        <h3>Công tác Đoàn</h3>
+                        <p>Ghi nhận hoạt động phong trào đoàn và tổng hợp minh chứng theo học kỳ.</p>
+                        <div class="hub-card-badge-row">
+                            <span class="hub-badge tag-green">Tham gia: <span id="hub-act-part-val">0</span> HĐ</span>
+                            <span class="hub-badge tag-gray">Tổng: <span id="hub-act-total-val">0</span> HĐ</span>
+                        </div>
+                    </div>
+                    <div class="hub-card-action">Xem hoạt động →</div>
+                </div>
+
+                <!-- Thi đua & Khen thưởng -->
+                <div class="hub-card card card-tap" id="hub-card-awards">
+                    <div class="hub-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="8" r="7" />
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+                        </svg>
+                    </div>
+                    <div class="hub-card-content">
+                        <h3>Thi đua & Khen thưởng</h3>
+                        <p>Quản lý danh hiệu thi đua, bằng khen và tổng hợp theo học kỳ.</p>
+                        <div class="hub-card-badge-row">
+                            <span class="hub-badge tag-green">Đã nhận: <span id="hub-award-received-val">0</span> KT</span>
+                            <span class="hub-badge tag-gray">Tổng: <span id="hub-award-total-val">0</span> KT</span>
+                        </div>
+                    </div>
+                    <div class="hub-card-action">Xem khen thưởng →</div>
+                </div>
+
+                <!-- Thời khóa biểu -->
+                <div class="hub-card card card-tap" id="hub-card-schedule">
+                    <div class="hub-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                    </div>
+                    <div class="hub-card-content">
+                        <h3>Thời khóa biểu</h3>
+                        <p>Tra cứu lịch học theo tuần, ghim lớp và xem thông tin giảng viên.</p>
+                        <div class="hub-card-badge-row">
+                            <span id="hub-pinned-class-val" class="hub-badge tag-gray">Chưa ghim lớp</span>
+                        </div>
+                    </div>
+                    <div class="hub-card-action">Tra cứu lịch →</div>
+                </div>
+
+                <!-- Lịch Trực Gác & Ra Vào -->
+                <div class="hub-card card card-tap" id="hub-card-duty-gate">
+                    <div class="hub-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <div class="hub-card-content">
+                        <h3>Trực Gác & Ra Vào</h3>
+                        <p>Xếp ca trực gác và quản lý đăng ký ra vào cổng đơn vị hằng ngày.</p>
+                        <div class="hub-card-badge-row">
+                            <span id="hub-duty-badge" class="hub-badge tag-green">Đang hoạt động</span>
+                        </div>
+                    </div>
+                    <div class="hub-card-action">Vào quản lý →</div>
+                </div>
+
+                <!-- Thư viện số -->
+                <div class="hub-card card card-tap" id="hub-card-library">
+                    <div class="hub-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        </svg>
+                    </div>
+                    <div class="hub-card-content">
+                        <h3>Thư viện số PPU</h3>
+                        <p>Mượn tài liệu học tập và đề xuất mượn tài liệu nghiệp vụ phục vụ đơn vị.</p>
+                        <div class="hub-card-badge-row">
+                            <span id="hub-library-badge" class="hub-badge tag-green">Thư viện số</span>
+                        </div>
+                    </div>
+                    <div class="hub-card-action">Vào mượn sách →</div>
+                </div>
+            </div>
+
+            <!-- Logout button ở cuối trang -->
+            <div style="padding: 20px 0 10px; text-align: center;">
+                <button id="btn-change-user" class="btn btn-secondary" style="min-width: 180px; font-size: 13px; gap: 8px;">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                    Đăng xuất hệ thống
+                </button>
+            </div>
+
+        </div>
+    </div>

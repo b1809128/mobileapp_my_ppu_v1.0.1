@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#157406">
+    <title>MY PPU - Hệ thống Quản lý Học tập Cá nhân PPU</title>
+    <meta name="description" content="Ứng dụng quản lý học tập, điểm số, hoạt động đoàn và lịch trực cho học viên PPU.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/css/style.css?v=20">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/static/image/t05.png" />
+    <link rel="shortcut icon" type="image/png" href="/static/image/t05.png" />
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="MyPPU">
+    <link rel="apple-touch-icon" href="/static/image/t05.png">
+    <!-- JS Error Catcher (Dev) -->
+    <script>
+        window.onerror = function (message, source, lineno, colno, error) {
+            const errDiv = document.createElement('div');
+            errDiv.style.cssText = 'position:fixed;bottom:80px;left:10px;right:10px;background:#fee2e2;color:#991b1b;border:1px solid #f87171;padding:12px;border-radius:10px;z-index:999999;font-family:monospace;font-size:11px;white-space:pre-wrap;box-shadow:0 4px 12px rgba(0,0,0,0.1);';
+            errDiv.innerHTML = '<strong>JS Error:</strong> ' + message + '\nAt: ' + source + ':' + lineno + ':' + colno + (error ? '\nStack:\n' + error.stack : '');
+            const closeBtn = document.createElement('button');
+            closeBtn.innerText = '✕';
+            closeBtn.style.cssText = 'position:absolute;top:5px;right:8px;background:none;border:none;cursor:pointer;font-size:14px;font-weight:bold;color:#991b1b;';
+            closeBtn.onclick = () => errDiv.remove();
+            errDiv.appendChild(closeBtn);
+            document.body.appendChild(errDiv);
+            return false;
+        };
+        // Service Worker cho PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('SW registered:', reg.scope))
+                    .catch(err => console.log('SW failed:', err));
+            });
+        }
+    </script>
+</head>
+
+<body>
+    {# ── MOBILE APP TOP BAR (cố định trên cùng) ── #}
+    <div id="mobile-app-header" class="mobile-app-header">
+        <div class="mobile-header-left">
+            <div class="mobile-user-avatar" id="mobile-user-avatar-char" onclick="document.getElementById('btn-personal-profile') && document.getElementById('btn-personal-profile').click()">-</div>
+        </div>
+        <div class="mobile-header-center">
+            <span id="mobile-screen-title">MY PPU</span>
+        </div>
+        <div class="mobile-header-right">
+            <button id="btn-personal-profile" class="btn-header" title="Thông tin cá nhân">
+                <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    {# ── CÁC MÀN HÌNH CHÍNH ── #}
+    {% include 'partials/screens/login.html' %}
+    {% include 'partials/screens/welcome.html' %}
+    {% include 'partials/screens/quick_hub.html' %}
+    {% include 'partials/screens/lecturer.html' %}
+    {% include 'partials/screens/lecturer_hub.html' %}
+    {% include 'partials/screens/admin.html' %}
+    {% include 'partials/screens/study_plan.html' %}
+    {% include 'partials/screens/study_results.html' %}
+    {% include 'partials/screens/youth_union.html' %}
+    {% include 'partials/screens/awards.html' %}
+    {% include 'partials/screens/schedule.html' %}
+    {% include 'partials/screens/exam_schedule.html' %}
+    {% include 'partials/screens/lecturer_grades.html' %}
+    {% include 'partials/screens/duty_gate.html' %}
+    {% include 'partials/screens/library.html' %}
+
+    {# ── NAVIGATION & MODALS ── #}
+    {% include 'partials/_subnav.html' %}
+    {% include 'partials/modals/modals_all.html' %}
+
+    {# ── SCRIPTS ── #}
+    {% include 'partials/_scripts.html' %}
+</body>
+</html>

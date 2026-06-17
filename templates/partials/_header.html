@@ -1,0 +1,48 @@
+<!-- MINIMALIST APP HEADER -->
+<header class="app-header">
+  <div class="header-brand">
+    <img src="/static/image/t05.png" class="header-logo" alt="Logo" />
+    <div class="header-text">
+      <span class="header-title">MY PPU</span>
+      <span class="header-subtitle">Hệ thống Quản lý Học tập Trường Đại học Cảnh sát Nhân dân</span>
+    </div>
+  </div>
+
+  <div id="active-user-header" class="active-user-header" style="display: none">
+    <button
+      id="btn-back-to-dashboard"
+      class="btn btn-header"
+      style="display: none; padding: 4px 10px; font-size: 12px; text-transform: none; font-weight: 600; gap: 4px;"
+    >
+      ← Trở lại
+    </button>
+    <div class="active-user-info">
+      <div class="avatar-sm" id="active-user-avatar-char">-</div>
+      <div class="user-details">
+        <span id="active-user-name" class="user-name">Đang tải...</span>
+        <span id="active-user-id" class="user-id">MSSV: --</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <!-- Hidden logout & profile buttons (triggered by drawer) -->
+      <div style="display: none !important;">
+        <button id="btn-personal-profile" style="display:none"></button>
+        <button id="btn-change-user" style="display:none"></button>
+        <button id="btn-app-refresh" style="display:none"></button>
+      </div>
+
+      <!-- Single hamburger menu button -->
+      <button
+        id="btn-app-menu"
+        class="btn btn-header"
+        style="padding: 7px 11px; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;"
+        title="Menu"
+      >
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        Menu
+      </button>
+    </div>
+  </div>
+</header>

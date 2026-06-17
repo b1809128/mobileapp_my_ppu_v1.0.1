@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+
+# Môi trường ảo
+venv/
+env/
+
+# Cơ sở dữ liệu (bỏ qua tất cả .db trừ file trong data/ nếu muốn commit schema)
+*.db
+data/database.db
+
+# File phát triển tạm thời
+debug_log.txt
+cookies.txt
+session.cookie
+scratch/
+
+# File dữ liệu nhạy cảm (PDF, Excel lớn)
+data/khht.pdf
+data/*.pdf
+
+# IDE
+.vscode/
+.idea/
+
+dist/
+build/

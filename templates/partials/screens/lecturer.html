@@ -1,0 +1,231 @@
+    <!-- 2. MÀN HÌNH GIẢNG VIÊN CHỦ NHIỆM (LECTURER SCREEN) -->
+    <div id="lecturer-screen" class="screen">
+        <!-- BẢNG TIN THÔNG BÁO -->
+        <div class="card"
+            style="margin-bottom: 25px; padding: 15px 20px; border-radius: 8px; border-left: 4px solid var(--gov-green);">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; cursor: pointer;"
+                id="toggle-public-announcements-lec">
+                <h3
+                    style="font-size: 14px; font-weight: 800; color: var(--gov-green-dark); margin: 0; text-transform: uppercase; display: flex; align-items: center; gap: 8px;">
+                    <span>📢</span> BẢNG TIN & THÔNG BÁO HỆ THỐNG
+                </h3>
+                <span id="announcements-toggle-icon-lec"
+                    style="font-size: 12px; font-weight: 700; color: var(--text-secondary);">▼ Mở rộng</span>
+            </div>
+            <div id="public-announcements-list-lec"
+                style="display: none; flex-direction: column; gap: 10px; margin-top: 15px; border-top: 1px solid var(--gov-border); padding-top: 15px;">
+                <div class="empty-state">Đang tải thông báo...</div>
+            </div>
+        </div>
+
+        <!-- Navigation bar inside Lecturer Screen -->
+
+
+        <!-- STATS GRID GIẢNG VIÊN -->
+        <section class="stats-grid">
+            <!-- Card Thống kê Lớp Chủ nhiệm (GPA Chart) -->
+            <div class="stats-panel card" style="flex: 1.5;">
+                <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gov-border); padding-bottom: 8px;">
+                    <h3 style="margin: 0;">Thống kê Lớp Chủ nhiệm</h3>
+                    <span style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">
+                        Lớp: <strong id="lecturer-assigned-classes" style="color: var(--gov-green-dark);">--</strong> | 
+                        Sĩ số: <strong id="lecturer-student-count" style="color: var(--gov-green);">0</strong> | 
+                        GPA: <strong id="lecturer-class-average-gpa" style="color: var(--text-secondary);">0.00</strong>
+                    </span>
+                </div>
+                <div class="panel-body" style="flex-direction: column; gap: 8px; padding: 15px 0;">
+                    <!-- Xuất sắc: >= 3.6 -->
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="width: 80px; font-size: 12px; font-weight: 600; color: var(--text-secondary);">Xuất sắc</span>
+                        <div style="flex: 1; height: 10px; background: #e2e8f0; border-radius: 5px; overflow: hidden; position: relative;">
+                            <div id="chart-bar-excellent" style="width: 0%; height: 100%; background: linear-gradient(90deg, #10b981, #059669); border-radius: 5px; transition: width 0.6s ease;"></div>
+                        </div>
+                        <span id="chart-val-excellent" style="width: 50px; text-align: right; font-size: 12px; font-weight: 700; color: var(--gov-ink);">0 (0%)</span>
+                    </div>
+                    
+                    <!-- Giỏi: 3.2 - 3.59 -->
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="width: 80px; font-size: 12px; font-weight: 600; color: var(--text-secondary);">Giỏi</span>
+                        <div style="flex: 1; height: 10px; background: #e2e8f0; border-radius: 5px; overflow: hidden; position: relative;">
+                            <div id="chart-bar-very-good" style="width: 0%; height: 100%; background: linear-gradient(90deg, #3b82f6, #2563eb); border-radius: 5px; transition: width 0.6s ease;"></div>
+                        </div>
+                        <span id="chart-val-very-good" style="width: 50px; text-align: right; font-size: 12px; font-weight: 700; color: var(--gov-ink);">0 (0%)</span>
+                    </div>
+                    
+                    <!-- Khá: 2.5 - 3.19 -->
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="width: 80px; font-size: 12px; font-weight: 600; color: var(--text-secondary);">Khá</span>
+                        <div style="flex: 1; height: 10px; background: #e2e8f0; border-radius: 5px; overflow: hidden; position: relative;">
+                            <div id="chart-bar-good" style="width: 0%; height: 100%; background: linear-gradient(90deg, #f59e0b, #d97706); border-radius: 5px; transition: width 0.6s ease;"></div>
+                        </div>
+                        <span id="chart-val-good" style="width: 50px; text-align: right; font-size: 12px; font-weight: 700; color: var(--gov-ink);">0 (0%)</span>
+                    </div>
+                    
+                    <!-- Trung bình: 2.0 - 2.49 -->
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="width: 80px; font-size: 12px; font-weight: 600; color: var(--text-secondary);">Trung bình</span>
+                        <div style="flex: 1; height: 10px; background: #e2e8f0; border-radius: 5px; overflow: hidden; position: relative;">
+                            <div id="chart-bar-average" style="width: 0%; height: 100%; background: linear-gradient(90deg, #6b7280, #4b5563); border-radius: 5px; transition: width 0.6s ease;"></div>
+                        </div>
+                        <span id="chart-val-average" style="width: 50px; text-align: right; font-size: 12px; font-weight: 700; color: var(--gov-ink);">0 (0%)</span>
+                    </div>
+                    
+                    <!-- Yếu / Kém: < 2.0 -->
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="width: 80px; font-size: 12px; font-weight: 600; color: var(--text-secondary);">Yếu / Kém</span>
+                        <div style="flex: 1; height: 10px; background: #e2e8f0; border-radius: 5px; overflow: hidden; position: relative;">
+                            <div id="chart-bar-weak" style="width: 0%; height: 100%; background: linear-gradient(90deg, #ef4444, #dc2626); border-radius: 5px; transition: width 0.6s ease;"></div>
+                        </div>
+                        <span id="chart-val-weak" style="width: 50px; text-align: right; font-size: 12px; font-weight: 700; color: var(--gov-ink);">0 (0%)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Thông tin Giảng viên -->
+            <div class="stats-panel card" id="lecturer-info-panel" style="flex: 1;">
+                <div class="panel-header">
+                    <h3>Thông tin Giảng viên</h3>
+                </div>
+                <div class="panel-body" style="flex-direction: column; align-items: stretch; padding: 10px 0; gap: 12px;">
+                    <div style="display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--gov-border); padding-bottom: 10px;">
+                        <div class="avatar-lg" id="lecturer-info-avatar" style="width: 44px; height: 44px; font-size: 16px; border-radius: 50%; background: var(--gov-green-soft); color: var(--gov-green-dark); display: flex; align-items: center; justify-content: center; font-weight: 800; border: 1px solid var(--gov-green-soft-2); flex-shrink: 0;">
+                            GV
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 2px;">
+                            <div style="font-size: 14px; font-weight: 800; color: var(--gov-ink);" id="lecturer-info-name">--</div>
+                            <div style="font-size: 11px; font-weight: 700; color: var(--gov-green-dark);" id="lecturer-info-role-badge">Giảng viên</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--text-secondary);">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 600;">Mã giảng viên:</span> 
+                            <span id="lecturer-info-code" style="color: var(--gov-ink); font-weight: 700;">--</span>
+                        </div>
+                        <div id="lecturer-info-rank-row" style="display: none; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 600;">Cấp bậc:</span> 
+                            <span id="lecturer-info-rank" style="color: var(--gov-ink);">--</span>
+                        </div>
+                        <div id="lecturer-info-pos-row" style="display: none; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 600;">Chức vụ:</span> 
+                            <span id="lecturer-info-pos" style="color: var(--gov-ink);">--</span>
+                        </div>
+                        <div id="lecturer-info-dept-row" style="display: none; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 600;">Khoa:</span> 
+                            <span id="lecturer-info-dept" style="color: var(--gov-ink); font-weight: 700;">--</span>
+                        </div>
+                        <div id="lecturer-info-classes-row" style="display: none; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 600;">Lớp chủ nhiệm:</span> 
+                            <span id="lecturer-info-classes" style="color: var(--gov-ink); text-align: right; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="">--</span>
+                        </div>
+                        <div id="lecturer-info-email-row" style="display: none; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 600;">Email:</span> 
+                            <span id="lecturer-info-email" style="color: var(--gov-ink);">--</span>
+                        </div>
+                        <div id="lecturer-info-phone-row" style="display: none; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 600;">Số điện thoại:</span> 
+                            <span id="lecturer-info-phone" style="color: var(--gov-ink);">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TABS ĐIỀU HƯỚNG GIẢNG VIÊN -->
+        <div class="tabs-navigation" style="margin-bottom: 20px; display: flex; border-bottom: 2px solid var(--gov-border); gap: 15px;">
+            <button class="tab-btn active" id="btn-tab-lecturer-students" style="padding: 10px 20px; font-weight: 700; background: none; border: none; border-bottom: 3px solid var(--gov-green); color: var(--gov-green-dark); cursor: pointer; font-size: 14px;">
+                👥 Học viên lớp chủ nhiệm
+            </button>
+            <button class="tab-btn" id="btn-tab-lecturer-approvals" style="padding: 10px 20px; font-weight: 700; background: none; border: none; border-bottom: 3px solid transparent; color: var(--text-secondary); cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 6px;">
+                🔔 Trung tâm phê duyệt <span id="lecturer-approvals-badge" style="background: var(--gov-red); color: white; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 10px; display: none;">0</span>
+            </button>
+        </div>
+
+        <!-- PANEL 1: DANH SÁCH HỌC VIÊN -->
+        <div id="panel-lecturer-students" class="tab-panel-lec">
+            <!-- Bộ lọc & tìm kiếm -->
+            <section class="control-panel card" style="margin-bottom: 20px;">
+                <div class="search-filter-row">
+                    <div class="filters-group"
+                        style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; width: 100%;">
+                        <div class="select-wrapper" style="min-width: 200px;">
+                            <select id="lecturer-class-filter">
+                                <option value="ALL">Tất cả lớp chủ nhiệm</option>
+                            </select>
+                        </div>
+                        <div class="search-box" style="flex: 1; min-width: 250px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                            <input type="text" id="lecturer-search-input"
+                                placeholder="Tìm kiếm theo tên hoặc MSSV học viên...">
+                        </div>
+                        <div>
+                            <button id="btn-open-grade-modal" class="btn btn-primary"
+                                style="display: flex; align-items: center; gap: 6px;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z">
+                                    </path>
+                                    <path d="m15 5 4 4"></path>
+                                </svg>
+                                Nhập Điểm
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BẢNG DANH SÁCH HỌC VIÊN -->
+            <main class="course-list-container">
+                <div id="lecturer-student-cards" class="card-grid">
+                    <div class="empty-state">Đang tải danh sách học viên...</div>
+                </div>
+            </main>
+        </div>
+
+        <!-- PANEL 2: TRUNG TÂM PHÊ DUYỆT -->
+        <div id="panel-lecturer-approvals" class="tab-panel-lec" style="display: none;">
+            <!-- Danh mục gác & ra vào cổng -->
+            <div class="approval-section" style="margin-bottom: 25px;">
+                <h3 style="font-size: 15px; color: var(--gov-green-dark); margin: 0 0 10px 0; font-weight: 800; border-bottom: 2px solid var(--gov-green-soft); padding-bottom: 8px;">
+                    🛡️ Yêu Cầu Phê Duyệt Lịch Trực Gác
+                </h3>
+                <div id="pending-duty-cards" class="card-grid">
+                    <div class="empty-state">Không có lịch gác nào chờ phê duyệt.</div>
+                </div>
+            </div>
+
+            <div class="approval-section" style="margin-bottom: 25px;">
+                <h3 style="font-size: 15px; color: #b45309; margin: 0 0 10px 0; font-weight: 800; border-bottom: 2px solid #fef3c7; padding-bottom: 8px;">
+                    🚪 Đăng Ký Ra Vào Cổng
+                </h3>
+                <div id="pending-gate-cards" class="card-grid">
+                    <div class="empty-state">Không có đăng ký ra vào cổng nào chờ phê duyệt.</div>
+                </div>
+            </div>
+
+            <div class="approval-section" style="margin-bottom: 25px;">
+                <h3 style="font-size: 15px; color: var(--gov-green-dark); margin: 0 0 10px 0; font-weight: 800; border-bottom: 2px solid var(--gov-green-soft); padding-bottom: 8px;">
+                    📢 Hoạt Động Đoàn Thanh Niên
+                </h3>
+                <div id="pending-activity-cards" class="card-grid">
+                    <div class="empty-state">Không có hoạt động đoàn nào chờ phê duyệt.</div>
+                </div>
+            </div>
+
+            <div class="approval-section" style="margin-bottom: 25px;">
+                <h3 style="font-size: 15px; color: var(--gov-green-dark); margin: 0 0 10px 0; font-weight: 800; border-bottom: 2px solid var(--gov-green-soft); padding-bottom: 8px;">
+                    🎖️ Thành Tích Khen Thưởng
+                </h3>
+                <div id="pending-award-cards" class="card-grid">
+                    <div class="empty-state">Không có khen thưởng nào chờ phê duyệt.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+

@@ -1,0 +1,186 @@
+<div id="study-plan-screen" class="screen">
+    <!-- Navigation bar inside Study Plan Screen -->
+
+
+    <!-- STATS GRID -->
+    <section class="stats-grid">
+        <!-- 1. TIẾN TRÌNH & TIẾN ĐỘ HỌC TẬP -->
+        <div class="stats-panel card">
+            <div class="panel-header">
+                <h3>Tiến Trình &amp; Tiến Độ Kế Hoạch Học Tập</h3>
+            </div>
+            <div class="panel-body">
+                <div class="progress-section" style="margin-bottom: 15px;">
+                    <div class="progress-info">
+                        <span class="label">Tín chỉ tích lũy</span>
+                        <span class="value"><strong id="plan-completed-credits">0</strong> <span class="total">/ 84
+                                TC</span></span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="plan-credits-progress-bar" class="progress-bar-fill" style="width: 0%;"></div>
+                    </div>
+                    <div class="progress-sub-info">
+                        <span>Tiến độ: <strong id="plan-learned-percentage">0%</strong></span>
+                        <span>Tổng số tiết: <strong id="plan-total-hours">0/1746</strong> tiết</span>
+                    </div>
+                </div>
+
+                <div class="semester-summary-table" style="border-top: 1px solid var(--gov-border); padding-top: 15px;">
+                    <div class="sem-row header-row" style="grid-template-columns: 1.2fr 2.5fr 1.3fr;">
+                        <span class="col-sem">Học Kỳ</span>
+                        <span class="col-time">Quỹ Thời Gian</span>
+                        <span class="col-credits text-center">Tín Chỉ</span>
+                    </div>
+                    <div id="plan-semester-summary-rows">
+                        <!-- Được render qua learning.js -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. THÔNG TIN HỌC VIÊN & CHỦ NHIỆM -->
+        <div class="stats-panel card" id="personal-teacher-panel" style="display: none;">
+            <div class="panel-header">
+                <h3>Thông Tin Học Viên &amp; Chủ Nhiệm</h3>
+            </div>
+            <div class="panel-body"
+                style="padding-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <!-- Cột học viên -->
+                <div
+                    style="border-right: 1px solid var(--gov-border); padding-right: 15px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                            <div id="plan-student-avatar"
+                                style="width: 44px; height: 44px; border-radius: 50%; background: var(--gov-green-soft-2); color: var(--gov-green-dark); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: bold; flex-shrink: 0;">
+                                HV</div>
+                            <div>
+                                <h4 id="plan-student-name"
+                                    style="margin: 0; color: var(--text-primary); font-size: 14px; font-weight: 700;">
+                                    --</h4>
+                                <p id="plan-student-id"
+                                    style="margin: 2px 0 0; color: var(--text-secondary); font-size: 11px; font-family: monospace;">
+                                    --</p>
+                            </div>
+                        </div>
+                        <div
+                            style="display: grid; grid-template-columns: 1fr; gap: 6px; font-size: 12px; color: var(--text-secondary);">
+                            <div><strong>Lớp:</strong> <span id="plan-student-class">--</span></div>
+                            <div><strong>Cấp bậc:</strong> <span id="plan-student-rank">--</span></div>
+                            <div><strong>Chức vụ:</strong> <span id="plan-student-position">--</span></div>
+                            <div><strong>Email:</strong> <span id="plan-student-email">--</span></div>
+                            <div><strong>SĐT:</strong> <span id="plan-student-phone">--</span></div>
+                        </div>
+                    </div>
+                    <button id="btn-edit-student-profile-hub" class="btn btn-secondary"
+                        style="margin-top: 15px; width: 100%; font-size: 11px; padding: 6px 12px; display: inline-flex; justify-content: center; align-items: center; gap: 5px;">
+                        ✏️ Cập nhật thông tin
+                    </button>
+                </div>
+                <!-- Cột GVCN -->
+                <div style="display: flex; flex-direction: column; justify-content: flex-start;">
+                    <div id="plan-teacher-column" style="display: none;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                            <div id="plan-teacher-avatar"
+                                style="width: 44px; height: 44px; border-radius: 50%; background: var(--gov-green-soft-2); color: var(--gov-green-dark); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: bold; flex-shrink: 0;">
+                                GV</div>
+                            <div>
+                                <h4 id="plan-teacher-name"
+                                    style="margin: 0; color: var(--text-primary); font-size: 14px; font-weight: 700;">
+                                    --</h4>
+                                <p id="plan-teacher-id"
+                                    style="margin: 2px 0 0; color: var(--text-secondary); font-size: 11px; font-family: monospace;">
+                                    --</p>
+                            </div>
+                        </div>
+                        <div
+                            style="display: grid; grid-template-columns: 1fr; gap: 6px; font-size: 12px; color: var(--text-secondary);">
+                            <div><strong>Cấp bậc:</strong> <span id="plan-teacher-rank">--</span></div>
+                            <div><strong>Chức vụ:</strong> <span id="plan-teacher-position">--</span></div>
+                            <div><strong>Email:</strong> <span id="plan-teacher-email">--</span></div>
+                            <div><strong>SĐT:</strong> <span id="plan-teacher-phone">--</span></div>
+                        </div>
+                    </div>
+                    <!-- Trường hợp không có GVCN -->
+                    <div id="plan-teacher-empty"
+                        style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--text-secondary); font-size: 12px; height: 100%;">
+                        <span>⚠️ Chưa phân công Giáo viên chủ nhiệm</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTER & CONTROLS -->
+    <section class="control-panel card">
+        <div class="filter-row">
+            <div class="semester-tabs" id="plan-semester-tabs-container">
+                <button class="tab-btn active" data-semester="ALL">Tất cả học phần</button>
+                <button class="tab-btn" data-semester="I">Học kỳ I</button>
+                <button class="tab-btn" data-semester="II">Học kỳ II</button>
+                <button class="tab-btn" data-semester="III">Học kỳ III</button>
+                <button class="tab-btn" data-semester="IV">Học kỳ IV</button>
+                <button class="tab-btn" data-semester="Tốt nghiệp">Tốt nghiệp</button>
+            </div>
+
+            <div class="action-buttons-group" style="display: flex; gap: 8px;">
+                <button id="plan-btn-refresh" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 6px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                    </svg>
+                    Làm mới
+                </button>
+                <button id="plan-btn-show-add-course" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    Thêm học phần mới
+                </button>
+            </div>
+        </div>
+
+        <div class="search-filter-row">
+            <div class="search-box">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="text" id="plan-search-input" placeholder="Tìm kiếm theo mã môn hoặc tên học phần...">
+            </div>
+
+            <div class="filters-group">
+                <div class="select-wrapper">
+                    <select id="plan-filter-status">
+                        <option value="ALL">Tất cả trạng thái</option>
+                        <option value="Chưa học">Chưa học</option>
+                        <option value="Đang học">Đang học</option>
+                        <option value="Đã hoàn thành">Đã hoàn thành</option>
+                    </select>
+                </div>
+
+                <div class="select-wrapper">
+                    <select id="plan-filter-department">
+                        <option value="ALL">Tất cả bộ môn</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="plan-dept-stats-container" class="dept-stats-pill" style="display: none;">
+                Bộ môn: <span id="plan-dept-stats-count" class="font-weight-bold">0</span> môn (<span
+                    id="plan-dept-stats-credits" class="font-weight-bold">0</span> TC) | Hoàn thành: <span
+                    id="plan-dept-stats-completed" class="font-weight-bold">0</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN COURSE LIST CARDS (PLAN) -->
+    <main class="course-list-container">
+        <div id="plan-course-cards-container" class="card-grid">
+            <div class="empty-state">Đang nạp dữ liệu kế hoạch học tập...</div>
+        </div>
+    </main>
+</div>
+
+<!-- 5. KẾT QUẢ HỌC TẬP & ĐIỂM SỐ (STUDY RESULTS SCREEN) -->

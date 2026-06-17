@@ -1,0 +1,35 @@
+    <div id="exam-schedule-screen" class="screen">
+
+        <section class="control-panel">
+            <div class="filter-row"
+                style="display: flex; gap: 15px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                <div>
+                    <h2
+                        style="margin: 0; font-size: 18px; font-weight: 800; color: var(--gov-green-dark); text-transform: uppercase;">
+                        📅 Lịch Thi Sắp Tới
+                    </h2>
+                    <p style="margin: 4px 0 0 0; font-size: 12.5px; color: var(--text-secondary);">
+                        Tra cứu lịch thi kết thúc học phần, phòng thi và ca thi
+                    </p>
+                </div>
+                <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                    <label
+                        style="font-size: 13px; font-weight: 700; color: var(--gov-ink); margin: 0; white-space: nowrap;">Chọn
+                        lớp học:</label>
+                    <div class="select-wrapper" style="min-width: 250px;">
+                        <select id="student-exam-class-select" class="form-control">
+                            <option value="ALL">-- Tất Cả Lớp --</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main class="course-list-container">
+            <div id="student-exams-cards" class="card-grid">
+                <div class="empty-state">Đang tải dữ liệu...</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 8. MÀN HÌNH NHẬP ĐIỂM HỌC KỲ (LECTURER GRADES SCREEN) -->

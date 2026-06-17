@@ -1,0 +1,322 @@
+[
+    {
+        "code": "VB.LLCT01",
+        "name": "Đường lối cách mạng của Đảng Cộng sản Việt Nam về ANTT",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.LLCT",
+        "semester": "I"
+    },
+    {
+        "code": "VB.QS02",
+        "name": "Võ thuật CAND",
+        "credits": 2,
+        "hours": 84,
+        "department": "K.CSVT",
+        "semester": "I"
+    },
+    {
+        "code": "VB.LLCT02",
+        "name": "Phương pháp nghiên cứu khoa học",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.LLCT",
+        "semester": "I"
+    },
+    {
+        "code": "VB.TL01",
+        "name": "Tâm lý học đại cương và tâm lý học xã hội",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.LLCT",
+        "semester": "I"
+    },
+    {
+        "code": "VB.NN",
+        "name": "Ngoại ngữ",
+        "credits": 4,
+        "hours": 102,
+        "department": "K.NN-TH",
+        "semester": "I"
+    },
+    {
+        "code": "VB.TH02",
+        "name": "Tin học ứng dụng (Tự chọn)",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.NN-TH",
+        "semester": "I"
+    },
+    {
+        "code": "VB.TH01",
+        "name": "Tin học",
+        "credits": 2,
+        "hours": 51,
+        "department": "K.NN-TH",
+        "semester": "I"
+    },
+    {
+        "code": "VB.NVCB01",
+        "name": "Lịch sử truyền thống và xây dựng lực lượng CAND",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.NVCB",
+        "semester": "II"
+    },
+    {
+        "code": "VB.QS01",
+        "name": "Giáo dục quốc phòng",
+        "credits": 2,
+        "hours": 84,
+        "department": "K.CSVT",
+        "semester": "II"
+    },
+    {
+        "code": "VB.NVCB02",
+        "name": "Những vấn đề cơ bản về bảo vệ ANQG và bảo đảm TTATXH",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.NVCB",
+        "semester": "II"
+    },
+    {
+        "code": "VB.PL01",
+        "name": "Luật Hình sự",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.Luật",
+        "semester": "II"
+    },
+    {
+        "code": "VB.PL02",
+        "name": "Luật Tố tụng hình sự",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.Luật",
+        "semester": "II"
+    },
+    {
+        "code": "VB.NVCB03",
+        "name": "Tội phạm học",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.NVCB",
+        "semester": "II"
+    },
+    {
+        "code": "VB.NVCB04",
+        "name": "Nghiệp vụ cơ bản của lực lượng CSND",
+        "credits": 2,
+        "hours": 84,
+        "department": "K.NVCB",
+        "semester": "II"
+    },
+    {
+        "code": "VB.ĐTNV",
+        "name": "Điều tra hình sự",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.NV ĐTHS",
+        "semester": "II"
+    },
+    {
+        "code": "VB.TSNV",
+        "name": "Những vấn đề cơ bản về hoạt động nghiệp vụ trinh sát cảnh sát",
+        "credits": 2,
+        "hours": 39,
+        "department": "HS/KT/MT",
+        "semester": "II"
+    },
+    {
+        "code": "VB.THANV",
+        "name": "Những vấn đề cơ bản về thi hành án hình sự và hỗ trợ tư pháp",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.THAHS",
+        "semester": "II"
+    },
+    {
+        "code": "VB.VTrNV",
+        "name": "Phòng, chống bạo loạn, khủng bố",
+        "credits": 2,
+        "hours": 39,
+        "department": "K.CSVT",
+        "semester": "II"
+    },
+    {
+        "code": "AUTO_II_02",
+        "name": "Học phần tự chọn (Kiến thức giáo dục chuyên nghiệp)",
+        "credits": 2,
+        "hours": 39,
+        "department": "Khác",
+        "semester": "II"
+    },
+    {
+        "code": "AUTO_II_03",
+        "name": "Học phần tự chọn (Kiến thức giáo dục chuyên nghiệp)",
+        "credits": 2,
+        "hours": 39,
+        "department": "Khác",
+        "semester": "II"
+    },
+    {
+        "code": "VB.TL06",
+        "name": "Tâm lý học tội phạm và tâm lý hoạt động quản lý nhà nước về ANTT",
+        "credits": 2,
+        "hours": 42,
+        "department": "K.LLCT",
+        "semester": "III"
+    },
+    {
+        "code": "VB.KSNV",
+        "name": "Những vấn đề cơ bản về kỹ thuật hình sự",
+        "credits": 2,
+        "hours": 42,
+        "department": "K.KTHS",
+        "semester": "III"
+    },
+    {
+        "code": "VB.GTNV",
+        "name": "Luật Giao thông và những vấn đề cơ bản về quản lý TTATGT",
+        "credits": 2,
+        "hours": 42,
+        "department": "K.CSGT",
+        "semester": "III"
+    },
+    {
+        "code": "VB.QL01",
+        "name": "Tổ chức hoạt động của lực lượng Cảnh sát Quản lý hành chính về trật tự xã hội",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. QLHC",
+        "semester": "III"
+    },
+    {
+        "code": "VB.QL02",
+        "name": "Tổ chức hoạt động của Công an xã, phường, thị trấn và Đồn Công an",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. QLHC",
+        "semester": "III"
+    },
+    {
+        "code": "VB.QL03",
+        "name": "Quản lý hành chính nhà nước và quản lý hành chính về ANTT",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. QLHC",
+        "semester": "III"
+    },
+    {
+        "code": "VB.QL04",
+        "name": "Phòng ngừa tội phạm và công tác nghiệp vụ cơ bản của lực lượng Cảnh sát Quản lý hành chính về trật tự xã hội",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. QLHC",
+        "semester": "III"
+    },
+    {
+        "code": "VB.QL05",
+        "name": "Xây dựng phong trào toàn dân bảo vệ an ninh Tổ quốc và kỹ năng giao tiếp của Cảnh sát Quản lý hành chính về trật tự xã hội",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. QLHC",
+        "semester": "III"
+    },
+    {
+        "code": "VB.QL06",
+        "name": "Quản lý cư trú đối với công dân và quản lý người nước ngoài; Quản lý căn cước công dân",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. QLHC",
+        "semester": "III"
+    },
+    {
+        "code": "VB.QL07",
+        "name": "Quản lý ngành , nghề đầu tư kinh doanh có điều kiện về ANTT; Quản lý phương tiện đặc biệt",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. QLHC",
+        "semester": "III"
+    },
+    {
+        "code": "VB.QL08",
+        "name": "Quản lý, giáo dục đối tượng ở địa bàn cơ sở",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. QLHC",
+        "semester": "III"
+    },
+    {
+        "code": "VB.QL09",
+        "name": "Công tác quản lý đối tượng thuộc diện quản lý nghiệp vụ ở địa bàn cơ sở",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. QLHC",
+        "semester": "IV"
+    },
+    {
+        "code": "VB.QL10",
+        "name": "Quản lý trật tự công cộng theo chức năng của của lực lượng Cảnh sát Quản lý hành chính về trật tự xã hội",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. QLHC",
+        "semester": "IV"
+    },
+    {
+        "code": "VB.QL11",
+        "name": "Công tác tuần tra, kiểm soát và xử lý vi phạm hành chính của lực lượng Cảnh sát Quản lý hành chính về ANTT",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. QLHC",
+        "semester": "IV"
+    },
+    {
+        "code": "VB.QL12",
+        "name": "Những vấn đề cơ bản về chuyển đổi số quốc gia và dịch vụ công trên lĩnh vực quản lý hành chính về ANTT",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. QLHC",
+        "semester": "IV"
+    },
+    {
+        "code": "VB.QL13",
+        "name": "Công tác phòng cháy chữa cháy và cứu nạn cứu hộ",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. QLHC",
+        "semester": "IV"
+    },
+    {
+        "code": "AUTO_IV_04",
+        "name": "Học phần tự chọn (Kiến thức ngành)",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. QLHC",
+        "semester": "IV"
+    },
+    {
+        "code": "AUTO_IV_05",
+        "name": "Học phần tự chọn (Kiến thức ngành)",
+        "credits": 2,
+        "hours": 42,
+        "department": "K. QLHC",
+        "semester": "IV"
+    },
+    {
+        "code": "AUTO_Tốt nghiệp_06",
+        "name": "Thực tập tốt nghiệp (10 tuần)",
+        "credits": 3,
+        "hours": 0,
+        "department": "Khác",
+        "semester": "Tốt nghiệp"
+    },
+    {
+        "code": "AUTO_Tốt nghiệp_07",
+        "name": "Đồ án, khoá luận tốt nghiệp hoặc thi tốt nghiệp",
+        "credits": 3,
+        "hours": 0,
+        "department": "Khác",
+        "semester": "Tốt nghiệp"
+    }
+]

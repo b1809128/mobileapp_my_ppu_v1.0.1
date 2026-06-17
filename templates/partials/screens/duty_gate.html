@@ -1,0 +1,95 @@
+<!-- 11. PHÂN HỆ LỊCH TRỰC GÁC & RA VÀO CỔNG (DUTY & GATE PASS SCREEN) -->
+<div id="duty-gate-screen" class="screen">
+    <div class="screen-header card" style="margin-bottom: 25px; padding: 20px; border-left: 4px solid var(--gov-green);">
+        <h2 style="margin: 0; color: var(--gov-green-dark); display: flex; align-items: center; gap: 10px;">
+            🛡️ PHÂN HỆ LỊCH TRỰC GÁC & RA VÀO CỔNG
+        </h2>
+        <p style="margin: 8px 0 0 0; color: var(--text-secondary);">Quản lý công tác phân lịch trực gác điều lệnh và theo dõi danh sách đăng ký ra vào cổng đơn vị hằng ngày.</p>
+    </div>
+
+    <!-- TABS ĐIỀU HƯỚNG PHÂN HỆ -->
+    <div class="tabs-navigation" style="margin-bottom: 20px; display: flex; border-bottom: 2px solid var(--gov-border); gap: 15px;">
+        <button class="tab-btn active" id="btn-tab-duty-schedule" style="padding: 10px 20px; font-weight: 700; background: none; border: none; border-bottom: 3px solid var(--gov-green); color: var(--gov-green-dark); cursor: pointer; font-size: 14px;">
+            📅 Lịch Trực Gác Lớp
+        </button>
+        <button class="tab-btn" id="btn-tab-gate-pass" style="padding: 10px 20px; font-weight: 700; background: none; border: none; border-bottom: 3px solid transparent; color: var(--text-secondary); cursor: pointer; font-size: 14px;">
+            🚪 Đăng Ký Ra Vào Cổng
+        </button>
+    </div>
+
+    <!-- PANEL 1: LỊCH TRỰC GÁC -->
+    <div id="panel-duty-schedule" class="tab-panel">
+        <section class="control-panel card" style="margin-bottom: 20px; padding: 15px 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                <!-- Bộ lọc ngày và lớp -->
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <div class="date-pager" style="display: flex; align-items: center; background: var(--gov-border-light); border-radius: 6px; padding: 2px;">
+                        <button id="btn-duty-prev-date" class="btn btn-text" style="padding: 6px 12px; font-weight: 700;">◀</button>
+                        <input type="date" id="duty-date-filter" style="border: none; background: none; padding: 6px; font-weight: 700; font-family: monospace; text-align: center; color: var(--gov-ink);">
+                        <button id="btn-duty-next-date" class="btn btn-text" style="padding: 6px 12px; font-weight: 700;">▶</button>
+                    </div>
+                    
+                    <div class="select-wrapper" id="duty-class-filter-container" style="min-width: 180px; display: none;">
+                        <select id="duty-class-filter">
+                            <option value="ALL">Tất cả các lớp</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Nút thao tác -->
+                <div>
+                    <button id="btn-show-add-duty" class="btn btn-primary" style="display: none; align-items: center; gap: 8px;">
+                        ➕ Thêm Lịch Gác Lớp
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BẢNG LỊCH TRỰC GÁC -->
+        <main class="course-list-container">
+            <div id="duty-schedule-cards" class="card-grid">
+                <div class="empty-state">Đang tải lịch trực gác...</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- PANEL 2: ĐĂNG KÝ RA VÀO CỔNG -->
+    <div id="panel-gate-pass" class="tab-panel" style="display: none;">
+        <section class="control-panel card" style="margin-bottom: 20px; padding: 15px 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                <!-- Bộ lọc -->
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <div class="date-pager" style="display: flex; align-items: center; background: var(--gov-border-light); border-radius: 6px; padding: 2px;">
+                        <button id="btn-gate-prev-date" class="btn btn-text" style="padding: 6px 12px; font-weight: 700;">◀</button>
+                        <input type="date" id="gate-date-filter" style="border: none; background: none; padding: 6px; font-weight: 700; font-family: monospace; text-align: center; color: var(--gov-ink);">
+                        <button id="btn-gate-next-date" class="btn btn-text" style="padding: 6px 12px; font-weight: 700;">▶</button>
+                    </div>
+                    
+                    <div class="select-wrapper" id="gate-class-filter-container" style="min-width: 180px; display: none;">
+                        <select id="gate-class-filter">
+                            <option value="ALL">Tất cả các lớp</option>
+                        </select>
+                    </div>
+ 
+                    <div class="search-box" id="gate-student-search-container" style="min-width: 200px;">
+                        <input type="text" id="gate-student-id-filter" placeholder="Tìm theo MSSV...">
+                    </div>
+                </div>
+ 
+                <!-- Nút thao tác -->
+                <div>
+                    <button id="btn-show-add-gate" class="btn btn-primary" style="display: flex; align-items: center; gap: 8px;">
+                        ➕ Đăng Ký Ra Vào
+                    </button>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- BẢNG DANH SÁCH RA VÀO -->
+        <main class="course-list-container">
+            <div id="gate-pass-cards" class="card-grid">
+                <div class="empty-state">Đang tải danh sách ra vào...</div>
+            </div>
+        </main>
+    </div>
+</div>

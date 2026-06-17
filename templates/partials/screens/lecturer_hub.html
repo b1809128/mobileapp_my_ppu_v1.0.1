@@ -1,0 +1,132 @@
+<!-- 2.5. MÀN HÌNH ĐIỀU HƯỚNG GIẢNG VIÊN (LECTURER HUB SCREEN) -->
+<div id="lecturer-hub-screen" class="screen">
+    <div class="hub-container">
+        <div class="hub-header card welcome-announcement-card" style="padding: 20px 24px; margin-bottom: 25px; display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+                <div style="flex: 1; min-width: 250px;">
+                    <h2 style="font-size: 20px; font-weight: 800; color: var(--gov-green-dark); margin: 0; font-family: var(--font-title); letter-spacing: 0.5px;">GIẢNG VIÊN PPU</h2>
+                    <p style="margin: 6px 0 0 0; color: var(--text-secondary); font-size: 13.5px; line-height: 1.5;">Xin chào, Thầy/Cô <strong id="hub-lecturer-name" style="color: var(--gov-green-dark)">...</strong>! Chào mừng Thầy/Cô đến với cổng quản lý và tác nghiệp giảng viên.</p>
+                </div>
+                <button id="toggle-public-announcements-lechub" class="announcement-toggle-btn">
+                    <span>📢 Bảng tin & Thông báo</span>
+                    <span id="announcements-toggle-icon-lechub" style="font-size: 11px; margin-left: 4px;">▼ Mở rộng</span>
+                </button>
+            </div>
+            
+            <!-- Collapsible announcements list inside the welcome card -->
+            <div id="public-announcements-list-lechub" style="display: none; border-top: 1px solid var(--gov-border); padding-top: 16px; margin-top: 4px; flex-direction: column; gap: 10px;">
+                <div class="empty-state">Đang tải thông báo...</div>
+            </div>
+        </div>
+
+        <div class="hub-grid">
+            <!-- Card 1: Quản lý Lớp chủ nhiệm -->
+            <div class="hub-card card" id="hub-card-lecturer-homeroom" style="display: none;">
+                <div class="hub-card-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                </div>
+                <div class="hub-card-content">
+                    <h3>Quản lý Lớp chủ nhiệm</h3>
+                    <p>Theo dõi học viên lớp chủ nhiệm, tiến trình học tập, duyệt trực gác, ra vào cổng, hoạt động đoàn và khen thưởng.</p>
+                    <div class="hub-card-badge-row">
+                        <span class="hub-badge" style="background: var(--gov-green-soft); color: var(--gov-green-dark); font-weight: 700; padding: 4px 8px; border-radius: 6px; font-size: 12px;">Lớp: <span id="hub-lecturer-class-val">--</span></span>
+                    </div>
+                </div>
+                <div class="hub-card-action">
+                    <span>Vào quản lý &rarr;</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Nhập điểm Khoa/Bộ môn -->
+            <div class="hub-card card" id="hub-card-lecturer-grades" style="display: none;">
+                <div class="hub-card-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                    </svg>
+                </div>
+                <div class="hub-card-content">
+                    <h3>Nhập điểm Khoa/Bộ môn</h3>
+                    <p>Quản lý điểm số các môn học và kỳ học được phân công thuộc Khoa/Bộ môn giảng dạy của Thầy/Cô.</p>
+                    <div class="hub-card-badge-row">
+                        <span class="hub-badge" style="background: var(--gov-green-soft); color: var(--gov-green-dark); font-weight: 700; padding: 4px 8px; border-radius: 6px; font-size: 12px;">Khoa: <span id="hub-lecturer-dept-val">--</span></span>
+                    </div>
+                </div>
+                <div class="hub-card-action">
+                    <span>Vào nhập điểm &rarr;</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Tra cứu Thời khóa biểu -->
+            <div class="hub-card card" id="hub-card-lecturer-schedule">
+                <div class="hub-card-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                </div>
+                <div class="hub-card-content">
+                    <h3>Tra cứu Thời khóa biểu</h3>
+                    <p>Tra cứu thời khóa biểu giảng dạy, lịch học tuần của Thầy/Cô và lớp học toàn đơn vị.</p>
+                    <div class="hub-card-badge-row">
+                        <span class="hub-badge" style="background: #e2e8f0; color: #475569; font-weight: 600; padding: 4px 8px; border-radius: 6px; font-size: 12px;">Xem thời khóa biểu</span>
+                    </div>
+                </div>
+                <div class="hub-card-action">
+                    <span>Vào tra cứu &rarr;</span>
+                </div>
+            </div>
+
+            <!-- Card 4: Lịch trực gác & Ra vào -->
+            <div class="hub-card card" id="hub-card-lecturer-duty-gate">
+                <div class="hub-card-icon" style="background: var(--gov-green-soft-2); color: var(--gov-green-dark);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <div class="hub-card-content">
+                    <h3>Lịch Trực Gác &amp; Ra Vào</h3>
+                    <p>Theo dõi lịch trực gác điều lệnh của đơn vị và danh sách đăng ký ra vào cổng lớp quản lý.</p>
+                    <div class="hub-card-badge-row">
+                        <span class="hub-badge" style="background: var(--gov-green-soft); color: var(--gov-green-dark); font-weight: 700; padding: 4px 8px; border-radius: 6px; font-size: 12px;">Trực gác &amp; Ra vào</span>
+                    </div>
+                </div>
+                <div class="hub-card-action">
+                    <span>Vào xem &rarr;</span>
+                </div>
+            </div>
+
+            <!-- Card 5: Thư viện số PPU -->
+            <div class="hub-card card" id="hub-card-lecturer-library">
+                <div class="hub-card-icon" style="background: var(--gov-green-soft-2); color: var(--gov-green-dark);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                </div>
+                <div class="hub-card-content">
+                    <h3>Thư viện số PPU</h3>
+                    <p>Tra cứu kho tài liệu học tập, sách tham khảo, quản lý sách của Khoa và đề xuất sách mới phục vụ giảng dạy.</p>
+                    <div class="hub-card-badge-row">
+                        <span class="hub-badge" style="background: var(--gov-green-soft); color: var(--gov-green-dark); font-weight: 700; padding: 4px 8px; border-radius: 6px; font-size: 12px;">Thư viện số</span>
+                    </div>
+                </div>
+                <div class="hub-card-action">
+                    <span>Vào mượn &amp; đề xuất &rarr;</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

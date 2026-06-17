@@ -1,0 +1,146 @@
+    <div id="study-results-screen" class="screen">
+        <!-- Navigation bar inside Results Screen -->
+
+
+        <!-- STATS GRID -->
+        <section class="stats-grid">
+            <!-- 1. GPA & TIẾN TRÌNH -->
+            <div class="stats-panel card">
+                <div class="panel-header">
+                    <h3>Tiến Trình &amp; Điểm Tích Lũy Chung</h3>
+                </div>
+                <div class="panel-body">
+                    <!-- GPA Display Row -->
+                    <div class="gpa-summary-section">
+                        <div class="gpa-scores">
+                            <div class="gpa-score-item">
+                                <span class="score-label">GPA Hệ 4.0</span>
+                                <span id="results-gpa-four" class="score-val">0.00</span>
+                            </div>
+                            <div class="gpa-score-divider"></div>
+                            <div class="gpa-score-item">
+                                <span class="score-label">GPA Hệ 10.0</span>
+                                <span id="results-gpa-ten" class="score-val">0.00</span>
+                            </div>
+                        </div>
+                        <div id="results-academic-standing" class="academic-standing-badge">
+                            Chưa tích lũy điểm
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+
+                    <!-- Target Simulator Row -->
+                    <div class="simulator-section">
+                        <div class="simulator-header">
+                            <span class="section-title">Giả Lập Điểm Mục Tiêu</span>
+                        </div>
+                        <div class="simulator-controls">
+                            <div class="slider-group">
+                                <input type="range" id="results-target-gpa-slider" min="2.00" max="4.00" step="0.05"
+                                    value="3.20">
+                                <input type="number" id="results-target-gpa-input" min="2.00" max="4.00" step="0.05"
+                                    value="3.20">
+                            </div>
+                        </div>
+                        <div id="results-simulator-output" class="simulator-result-text">
+                            Nhập điểm quá trình để giả lập.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. ĐIỂM TỪNG HỌC KỲ -->
+            <div class="stats-panel card">
+                <div class="panel-header">
+                    <h3>Điểm Tích Lũy Từng Học Kỳ</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="semester-summary-table">
+                        <div class="sem-row header-row" style="grid-template-columns: 1.5fr 1fr 1fr 1fr;">
+                            <span class="col-sem">Học Kỳ</span>
+                            <span class="col-gpa text-center">GPA Kỳ</span>
+                            <span class="col-cgpa text-center">Tích Lũy</span>
+                            <span class="col-credits text-center">Tín Chỉ</span>
+                        </div>
+                        <div id="results-semester-summary-rows">
+                            <!-- Được render qua learning.js -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FILTER & CONTROLS -->
+        <section class="control-panel card">
+            <div class="filter-row">
+                <div class="semester-tabs" id="results-semester-tabs-container">
+                    <button class="tab-btn active" data-semester="ALL">Tất cả học phần</button>
+                    <button class="tab-btn" data-semester="I">Học kỳ I</button>
+                    <button class="tab-btn" data-semester="II">Học kỳ II</button>
+                    <button class="tab-btn" data-semester="III">Học kỳ III</button>
+                    <button class="tab-btn" data-semester="IV">Học kỳ IV</button>
+                    <button class="tab-btn" data-semester="Tốt nghiệp">Tốt nghiệp</button>
+                </div>
+
+                <div class="action-buttons-group" style="display: flex; gap: 8px;">
+                    <button id="results-btn-refresh" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 8px 14px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                        </svg>
+                        Làm mới
+                    </button>
+                    <button id="btn-export-results" class="btn btn-secondary"
+                        style="font-size: 12px; padding: 8px 14px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Xuất Excel
+                    </button>
+                </div>
+            </div>
+
+            <div class="search-filter-row">
+                <div class="search-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="text" id="results-search-input"
+                        placeholder="Tìm kiếm theo mã môn hoặc tên học phần...">
+                </div>
+
+                <div class="filters-group">
+                    <div class="select-wrapper">
+                        <select id="results-filter-status">
+                            <option value="ALL">Tất cả</option>
+                        </select>
+                    </div>
+
+                    <div class="select-wrapper">
+                        <select id="results-filter-department">
+                            <option value="ALL">Tất cả bộ môn</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="results-dept-stats-container" class="dept-stats-pill" style="display: none;">
+                    Bộ môn: <span id="results-dept-stats-count" class="font-weight-bold">0</span> môn (<span
+                        id="results-dept-stats-credits" class="font-weight-bold">0</span> TC)
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN COURSE RESULTS CARDS -->
+        <main class="course-list-container">
+            <div id="results-course-cards-container" class="card-grid">
+                <div class="empty-state">Chưa có kết quả học tập nào. Hãy nhập điểm cho các học phần đã hoàn thành.</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 6. TRANG QUẢN LÝ HOẠT ĐỘNG ĐOÀN THANH NIÊN (YOUTH UNION SCREEN) -->

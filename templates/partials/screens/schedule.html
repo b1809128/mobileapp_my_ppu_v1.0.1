@@ -1,0 +1,108 @@
+    <div id="schedule-screen" class="screen">
+        <!-- Navigation bar -->
+
+
+        <!-- Controls & Search -->
+        <section class="control-panel card" style="margin-bottom: 20px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                <!-- Autocomplete class search -->
+                <div style="position: relative; flex: 1; min-width: 250px;">
+                    <div class="search-box" style="position: relative;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="text" id="schedule-class-search" placeholder="Tìm kiếm lớp học (ví dụ: D31-01)..."
+                            autocomplete="off">
+                        <button id="btn-clear-class" class="btn btn-text-danger"
+                            style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); padding: 2px 6px; font-size: 14px; display: none; border: none; background: none; cursor: pointer;">&times;</button>
+                    </div>
+                    <div id="schedule-class-suggestions" class="autocomplete-dropdown"
+                        style="display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 100; background: white; border: 1px solid var(--gov-border); border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-height: 200px; overflow-y: auto;">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Pin class button -->
+                <button id="btn-pin-class" class="btn btn-secondary"
+                    style="padding: 8px 14px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
+                    📌 <span id="pin-btn-text">Ghim lớp</span>
+                </button>
+
+                <!-- Keyword search -->
+                <div class="search-box" style="min-width: 200px; flex: 0.5;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="text" id="schedule-keyword-search" placeholder="Tìm theo môn, GV...">
+                </div>
+
+                <!-- Upload Excel -->
+                <button id="btn-upload-excel" class="btn btn-secondary"
+                    style="padding: 8px 14px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
+                    📤 Tải lên Excel
+                </button>
+                <input type="file" id="schedule-excel-file-input" accept=".xlsx,.xls" style="display: none;">
+
+                <!-- Help button -->
+                <button id="btn-schedule-help" class="btn btn-text-primary"
+                    style="padding: 6px; font-size: 16px; border: none; background: none; cursor: pointer;"
+                    title="Hướng dẫn cập nhật TKB">❓</button>
+            </div>
+
+            <!-- Pinned class shortcut -->
+            <div id="schedule-pinned-shortcut-container" style="margin-top: 10px;"></div>
+
+            <!-- Session filter tabs -->
+            <div class="session-filter-group" style="display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap;">
+                <button class="btn btn-tab active" data-session="all" style="padding: 5px 12px; font-size: 12px;">Tất cả
+                    buổi</button>
+                <button class="btn btn-tab" data-session="sáng" style="padding: 5px 12px; font-size: 12px;">Buổi
+                    sáng</button>
+                <button class="btn btn-tab" data-session="chiều" style="padding: 5px 12px; font-size: 12px;">Buổi
+                    chiều</button>
+                <button class="btn btn-tab" data-session="tối" style="padding: 5px 12px; font-size: 12px;">Buổi
+                    tối</button>
+            </div>
+        </section>
+
+        <!-- Upload Guide Card (hidden by default) -->
+        <div id="schedule-upload-guide" class="card"
+            style="display: none; padding: 20px; border-radius: 12px; margin-bottom: 20px; border-left: 4px solid var(--gov-green); background: var(--gov-green-soft-2);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <h4 style="margin: 0 0 8px 0; font-size: 14px; font-weight: 700; color: var(--gov-green-dark);">📘
+                        Hướng dẫn cập nhật thời khóa biểu</h4>
+                    <ul
+                        style="font-size: 12px; color: var(--text-secondary); padding-left: 18px; line-height: 1.8; margin: 0;">
+                        <li>Chuẩn bị file Excel (.xlsx) có định dạng: Lớp, Ngày, Buổi, Số tiết, Giảng viên, Học phần,
+                            Phòng, Khoa, Cơ sở</li>
+                        <li>Nhấn nút "📤 Tải lên Excel" để chọn và tải tệp lên máy chủ</li>
+                        <li>Hệ thống sẽ phân tích và hiển thị thời khóa biểu theo tuần</li>
+                    </ul>
+                </div>
+                <button id="btn-close-schedule-guide" class="btn-close-modal"
+                    style="background: none; border: none; cursor: pointer; font-size: 18px; color: var(--text-muted);">&times;</button>
+            </div>
+        </div>
+
+        <!-- Today Banner -->
+        <div id="schedule-today-banner" style="margin-bottom: 20px; display: none;"></div>
+
+        <!-- Week Tabs -->
+        <div id="schedule-week-tabs" class="semester-tabs"
+            style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px;"></div>
+
+        <!-- Schedule Results Container -->
+        <div id="schedule-results-container">
+            <div class="empty-state">
+                <p style="font-weight: 500; font-size: 15px; color: var(--text-secondary);">Vui lòng chọn lớp học để
+                    hiển thị thời khóa biểu.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. MÀN HÌNH LỊCH THI SẮP TỚI (EXAM SCHEDULE SCREEN) -->

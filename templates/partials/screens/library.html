@@ -1,0 +1,318 @@
+<div id="library-screen" class="screen">
+    <!-- THỐNG KÊ THƯ VIỆN SỐ -->
+    <section class="stats-grid">
+        <div class="stats-panel card" style="flex: 1;">
+            <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gov-border); padding-bottom: 8px;">
+                <h3 style="margin: 0;">Tổng quan Đầu sách</h3>
+                <span style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">
+                    Tổng số đầu sách: <strong id="lib-stat-total-books" style="color: var(--gov-green-dark);">0</strong>
+                </span>
+            </div>
+            <div class="panel-body" style="flex-direction: column; gap: 15px; padding: 20px 0;">
+                <!-- Bình thường -->
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="width: 140px; font-size: 12px; font-weight: 600; color: var(--text-secondary);">Sách Bình thường</span>
+                    <div style="flex: 1; height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; position: relative;">
+                        <div id="chart-bar-lib-normal" style="width: 0%; height: 100%; background: linear-gradient(90deg, #10b981, #059669); border-radius: 6px; transition: width 0.6s ease;"></div>
+                    </div>
+                    <span id="stat-val-lib-normal" style="width: 60px; text-align: right; font-size: 12px; font-weight: 700; color: var(--gov-green);">0 (0%)</span>
+                    <span id="lib-stat-normal-books" style="display: none;">0</span>
+                </div>
+                
+                <!-- Sách Mật -->
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="width: 140px; font-size: 12px; font-weight: 600; color: var(--text-secondary);">Sách Mật (Nghiệp vụ)</span>
+                    <div style="flex: 1; height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; position: relative;">
+                        <div id="chart-bar-lib-confidential" style="width: 0%; height: 100%; background: linear-gradient(90deg, #ef4444, #dc2626); border-radius: 6px; transition: width 0.6s ease;"></div>
+                    </div>
+                    <span id="stat-val-lib-confidential" style="width: 60px; text-align: right; font-size: 12px; font-weight: 700; color: var(--accent-red);">0 (0%)</span>
+                    <span id="lib-stat-confidential-books" style="display: none;">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-panel card" style="flex: 1;">
+            <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gov-border); padding-bottom: 8px;">
+                <h3 style="margin: 0;">Tổng quan Mượn trả</h3>
+                <span style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">
+                    Tổng số lượt mượn: <strong id="lib-stat-total-loans" style="color: var(--gov-green-dark);">0</strong>
+                </span>
+            </div>
+            <div class="panel-body" style="flex-direction: column; gap: 15px; padding: 20px 0;">
+                <!-- Đang mượn -->
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="width: 140px; font-size: 12px; font-weight: 600; color: var(--text-secondary);">Đang mượn</span>
+                    <div style="flex: 1; height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; position: relative;">
+                        <div id="chart-bar-lib-active-loans" style="width: 0%; height: 100%; background: linear-gradient(90deg, #3b82f6, #2563eb); border-radius: 6px; transition: width 0.6s ease;"></div>
+                    </div>
+                    <span id="stat-val-lib-active-loans" style="width: 60px; text-align: right; font-size: 12px; font-weight: 700; color: #3b82f6;">0 (0%)</span>
+                    <span id="lib-stat-active-loans" style="display: none;">0</span>
+                </div>
+
+                <!-- Đã trả -->
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="width: 140px; font-size: 12px; font-weight: 600; color: var(--text-secondary);">Đã trả thành công</span>
+                    <div style="flex: 1; height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; position: relative;">
+                        <div id="chart-bar-lib-returned-loans" style="width: 0%; height: 100%; background: linear-gradient(90deg, #10b981, #059669); border-radius: 6px; transition: width 0.6s ease;"></div>
+                    </div>
+                    <span id="stat-val-lib-returned-loans" style="width: 60px; text-align: right; font-size: 12px; font-weight: 700; color: var(--gov-green);">0 (0%)</span>
+                    <span id="lib-stat-returned-loans" style="display: none;">0</span>
+                </div>
+                
+                <!-- Chờ duyệt -->
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="width: 140px; font-size: 12px; font-weight: 600; color: var(--text-secondary);">Yêu cầu chờ duyệt</span>
+                    <div style="flex: 1; height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; position: relative;">
+                        <div id="chart-bar-lib-pending-loans" style="width: 0%; height: 100%; background: linear-gradient(90deg, #f59e0b, #d97706); border-radius: 6px; transition: width 0.6s ease;"></div>
+                    </div>
+                    <span id="stat-val-lib-pending-loans" style="width: 60px; text-align: right; font-size: 12px; font-weight: 700; color: #f59e0b;">0 (0%)</span>
+                    <span id="lib-stat-pending-loans" style="display: none;">0</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BỘ TABS DIỀU HƯỚNG NỘI BỘ -->
+    <section class="control-panel card" style="margin-bottom: 20px;">
+        <div class="filter-row" style="border-bottom: 1px solid var(--gov-border); padding-bottom: 12px;">
+            <div class="semester-tabs" id="library-tabs-container">
+                <button class="tab-btn active" data-tab="catalog">📚 Kho Sách Thư Viện</button>
+                <button class="tab-btn" data-tab="my-loans">🕒 Lịch sử Mượn Trả</button>
+                <button class="tab-btn" data-tab="admin-portal" id="lib-admin-tab-btn" style="display: none; border-left: 2px solid var(--gov-border-strong);">⚙️ Duyệt & Quản Trị</button>
+            </div>
+
+            <div class="action-buttons-group" id="lib-officer-actions" style="display: none;">
+                <button id="btn-show-add-book" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    Thêm sách mới
+                </button>
+            </div>
+        </div>
+
+        <!-- Bộ lọc tìm kiếm sách (Chỉ hiện trong tab catalog) -->
+        <div class="search-filter-row" id="lib-catalog-filters">
+            <div class="search-box">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="text" id="lib-search-input" placeholder="Tìm tên sách hoặc mã số sách...">
+            </div>
+
+            <div class="filters-group">
+                <div class="select-wrapper" style="width: 180px;">
+                    <select id="lib-filter-security">
+                        <option value="">Tất cả độ mật</option>
+                        <option value="Bình thường">Bình thường (Sách tham khảo)</option>
+                        <option value="Mật">Tài liệu mật (Nghiệp vụ)</option>
+                    </select>
+                </div>
+                <div class="select-wrapper" style="width: 220px;">
+                    <select id="lib-filter-department">
+                        <option value="">Tất cả khoa quản lý</option>
+                        <option value="Khoa Lý luận chính trị">Khoa Lý luận chính trị</option>
+                        <option value="Khoa Luật">Khoa Luật</option>
+                        <option value="Khoa Nghiệp vụ cơ bản">Khoa Nghiệp vụ cơ bản</option>
+                        <option value="Khoa Ngoại ngữ - Tin học">Khoa Ngoại ngữ - Tin học</option>
+                        <option value="Khoa Cảnh sát vũ trang">Khoa Cảnh sát vũ trang</option>
+                        <option value="Khoa Kỹ thuật hình sự">Khoa Kỹ thuật hình sự</option>
+                        <option value="Khoa Cảnh sát giao thông">Khoa Cảnh sát giao thông</option>
+                        <option value="Khoa Thi hành án hình sự">Khoa Thi hành án hình sự</option>
+                        <option value="Khoa Quản lý hành chính">Khoa Quản lý hành chính</option>
+                        <option value="Khoa Nghiệp vụ Điều tra hình sự">Khoa Nghiệp vụ Điều tra hình sự</option>
+                        <option value="Bộ môn Hồ sơ - Kỹ thuật - Môi trường">Bộ môn Hồ sơ - Kỹ thuật - Môi trường</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KHU VỰC HIỂN THỊ CÁC TAB NỘI DUNG -->
+    <main class="course-list-container">
+        <!-- 1. TAB KHO SÁCH (CATALOG) -->
+        <div id="lib-tab-content-catalog" class="lib-tab-content">
+            <div id="lib-catalog-cards" class="card-grid">
+                <div class="empty-state">Đang tải danh sách sách...</div>
+            </div>
+        </div>
+
+        <!-- 2. TAB LỊCH SỬ MƯỢN TRẢ (MY LOANS / CLASS LOANS) -->
+        <div id="lib-tab-content-my-loans" class="lib-tab-content" style="display: none;">
+            <div id="lib-loan-cards" class="card-grid">
+                <div class="empty-state">Không có lịch sử mượn sách nào.</div>
+            </div>
+        </div>
+
+        <!-- 3. TAB DUYỆT & QUẢN TRỊ (ADMIN PORTAL) -->
+        <div id="lib-tab-content-admin-portal" class="lib-tab-content" style="display: none;">
+            <!-- Phần 1: Yêu cầu chờ duyệt -->
+            <div class="card" style="margin-bottom: 25px; padding: 15px 20px;">
+                <h3 style="font-family: var(--font-title); font-size: 14px; font-weight: 800; color: var(--gov-green-dark); margin-bottom: 15px; text-transform: uppercase;">
+                    ⏳ Yêu cầu chờ phê duyệt mượn sách
+                </h3>
+                <div id="lib-admin-pending-cards" class="card-grid">
+                    <div class="empty-state">Không có yêu cầu nào đang chờ duyệt.</div>
+                </div>
+            </div>
+
+            <!-- Phần 2: Đề xuất sách mới chờ phê duyệt -->
+            <div class="card" style="margin-bottom: 25px; padding: 15px 20px;">
+                <h3 style="font-family: var(--font-title); font-size: 14px; font-weight: 800; color: var(--accent-orange); margin-bottom: 15px; text-transform: uppercase;">
+                    📚 Đề xuất sách mới chờ phê duyệt
+                </h3>
+                <div id="lib-admin-book-proposals-cards" class="card-grid">
+                    <div class="empty-state">Không có đề xuất sách mới nào đang chờ duyệt.</div>
+                </div>
+            </div>
+
+            <!-- Phần 3: Sách đang cho mượn -->
+            <div class="card" style="padding: 15px 20px;">
+                <h3 style="font-family: var(--font-title); font-size: 14px; font-weight: 800; color: #1e40af; margin-bottom: 15px; text-transform: uppercase;">
+                    📖 Danh sách sách đang cho mượn
+                </h3>
+                <div id="lib-admin-active-cards" class="card-grid">
+                    <div class="empty-state">Không có sách nào đang được mượn.</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ── MODAL ĐĂNG KÝ MƯỢN SÁCH ── -->
+    <div id="modal-book-loan" class="modal-overlay">
+        <div class="modal-content card" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3 id="modal-loan-title">Đăng ký mượn sách</h3>
+                <button class="btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-book-loan">
+                    <input type="hidden" id="loan-book-id">
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Tên sách / tài liệu</label>
+                        <input type="text" id="loan-book-title" readonly style="background: #f1f5f9; cursor: not-allowed; font-weight: 700;">
+                    </div>
+                    
+                    <div style="margin-bottom: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Mã sách</label>
+                            <input type="text" id="loan-book-code" readonly style="background: #f1f5f9; cursor: not-allowed;">
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Độ mật</label>
+                            <input type="text" id="loan-book-security" readonly style="background: #f1f5f9; cursor: not-allowed; font-weight: 700;">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Số lượng mượn</label>
+                            <input type="number" id="loan-qty" min="1" value="1" required>
+                            <span id="loan-qty-help" style="font-size: 11px; color: var(--text-muted);">Khả dụng: 0</span>
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Đơn vị mượn</label>
+                            <input type="text" id="loan-unit" placeholder="Lớp học / Đơn vị" required>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Ngày mượn</label>
+                            <input type="date" id="loan-borrow-date" required>
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Ngày trả (Hạn trả)</label>
+                            <input type="date" id="loan-return-date" required>
+                        </div>
+                    </div>
+
+                    <!-- Cảnh báo nếu là sách Mật -->
+                    <div id="loan-security-warning" style="display: none; background: #fffbeb; border: 1px solid #fef3c7; padding: 12px; border-radius: 8px; margin-bottom: 20px;">
+                        <span style="font-size: 12px; color: #b45309; font-weight: 600; display: block; margin-bottom: 3px;">⚠️ Tài liệu Nghiệp vụ Mật:</span>
+                        <span style="font-size: 11px; color: #d97706; display: block;">Chỉ Cán bộ trung đội (Trung đội trưởng/phó) mới được phép tạo yêu cầu mượn đại diện cho đơn vị.</span>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary btn-close-modal">Hủy</button>
+                        <button type="submit" id="btn-submit-loan" class="btn btn-primary">Gửi yêu cầu mượn</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── MODAL THÊM / SỬA ĐẦU SÁCH (CHỈ DÀNH CHO THUVIEN) ── -->
+    <div id="modal-book-manage" class="modal-overlay">
+        <div class="modal-content card" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3 id="modal-book-title">Thêm sách mới</h3>
+                <button class="btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-book-manage">
+                    <input type="hidden" id="manage-book-id">
+                    
+                    <div style="margin-bottom: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Mã sách (Không trùng)</label>
+                            <input type="text" id="manage-book-code" placeholder="Ví dụ: NV-01" required>
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Phân loại bảo mật</label>
+                            <div class="select-wrapper">
+                                <select id="manage-book-security" required>
+                                    <option value="Bình thường">Bình thường (Sách tham khảo)</option>
+                                    <option value="Mật">Mật (Tài liệu nghiệp vụ)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Tên sách / tài liệu nghiệp vụ</label>
+                        <input type="text" id="manage-book-title-input" placeholder="Nhập tên sách..." required>
+                    </div>
+
+                    <div style="margin-bottom: 15px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 12px;">
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Tổng số lượng</label>
+                            <input type="number" id="manage-book-qty" min="0" value="10" required>
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Vị trí kệ sách</label>
+                            <input type="text" id="manage-book-location" placeholder="Ví dụ: Kệ A1-02">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Khoa / Đơn vị quản lý sách</label>
+                        <div class="select-wrapper">
+                            <select id="manage-book-dept" required>
+                                <option value="Khoa Lý luận chính trị">Khoa Lý luận chính trị</option>
+                                <option value="Khoa Luật">Khoa Luật</option>
+                                <option value="Khoa Nghiệp vụ cơ bản">Khoa Nghiệp vụ cơ bản</option>
+                                <option value="Khoa Ngoại ngữ - Tin học">Khoa Ngoại ngữ - Tin học</option>
+                                <option value="Khoa Cảnh sát vũ trang">Khoa Cảnh sát vũ trang</option>
+                                <option value="Khoa Kỹ thuật hình sự">Khoa Kỹ thuật hình sự</option>
+                                <option value="Khoa Cảnh sát giao thông">Khoa Cảnh sát giao thông</option>
+                                <option value="Khoa Thi hành án hình sự">Khoa Thi hành án hình sự</option>
+                                <option value="Khoa Quản lý hành chính">Khoa Quản lý hành chính</option>
+                                <option value="Khoa Nghiệp vụ Điều tra hình sự">Khoa Nghiệp vụ Điều tra hình sự</option>
+                                <option value="Bộ môn Hồ sơ - Kỹ thuật - Môi trường">Bộ môn Hồ sơ - Kỹ thuật - Môi trường</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary btn-close-modal">Hủy</button>
+                        <button type="submit" id="btn-submit-manage" class="btn btn-primary">Lưu thông tin</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,134 @@
+    <div id="youth-union-screen" class="screen">
+        <!-- Navigation bar inside Youth Union Screen -->
+
+
+        <!-- THỐNG KÊ HOẠT ĐỘNG ĐOÀN -->
+        <section class="stats-grid">
+            <!-- 1. TỔNG QUAN HOẠT ĐỘNG -->
+            <div class="stats-panel card" style="flex: 1;">
+                <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gov-border); padding-bottom: 8px;">
+                    <h3 style="margin: 0;">Tổng quan Hoạt động Đoàn</h3>
+                    <span style="font-size: 12px; color: var(--text-secondary); font-weight: 600;">
+                        Tổng hoạt động: <strong id="stat-total-activities" style="color: var(--gov-green-dark);">0</strong>
+                    </span>
+                </div>
+                <div class="panel-body" style="flex-direction: column; gap: 15px; padding: 20px 0;">
+                    <!-- Đã tham gia -->
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="width: 100px; font-size: 12px; font-weight: 600; color: var(--text-secondary);">Đã tham gia</span>
+                        <div style="flex: 1; height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; position: relative;">
+                            <div id="chart-bar-participated" style="width: 0%; height: 100%; background: linear-gradient(90deg, #10b981, #059669); border-radius: 6px; transition: width 0.6s ease;"></div>
+                        </div>
+                        <span id="stat-participated-activities" style="width: 50px; text-align: right; font-size: 12px; font-weight: 700; color: var(--gov-green);">0 (0%)</span>
+                    </div>
+                    
+                    <!-- Chưa tham gia -->
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="width: 100px; font-size: 12px; font-weight: 600; color: var(--text-secondary);">Chưa tham gia</span>
+                        <div style="flex: 1; height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; position: relative;">
+                            <div id="chart-bar-not-participated" style="width: 0%; height: 100%; background: linear-gradient(90deg, #64748b, #475569); border-radius: 6px; transition: width 0.6s ease;"></div>
+                        </div>
+                        <span id="stat-not-participated-activities" style="width: 50px; text-align: right; font-size: 12px; font-weight: 700; color: var(--text-secondary);">0 (0%)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. TỔNG HỢP THEO HỌC KỲ -->
+            <div class="stats-panel card">
+                <div class="panel-header">
+                    <h3>Tổng hợp Hoạt động Theo Học kỳ</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="semester-summary-table">
+                        <div class="sem-row header-row"
+                            style="grid-template-columns: 1.5fr 1fr 1fr 1fr; border-bottom: 1px solid var(--gov-border-strong); padding-bottom: 6px; font-size: 10.5px;">
+                            <span class="col-sem">Học Kỳ đăng ký</span>
+                            <span class="col-time text-center" style="font-weight: 700;">Tổng số HĐ</span>
+                            <span class="col-gpa text-center" style="font-weight: 700; color: var(--gov-green);">Đã tham
+                                gia</span>
+                            <span class="col-credits text-center"
+                                style="font-weight: 700; color: var(--text-secondary);">Chưa tham gia</span>
+                        </div>
+                        <div id="youth-semester-summary-rows">
+                            <!-- Rendered dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BỘ LỌC & TÌM KIẾM HOẠT ĐỘNG -->
+        <section class="control-panel card">
+            <div class="filter-row">
+                <div class="semester-tabs" id="activity-semester-tabs-container">
+                    <button class="tab-btn active" data-semester="ALL">Tất cả hoạt động</button>
+                    <button class="tab-btn" data-semester="Trước khóa học">Trước khóa học</button>
+                    <button class="tab-btn" data-semester="I">Kỳ I</button>
+                    <button class="tab-btn" data-semester="II">Kỳ II</button>
+                    <button class="tab-btn" data-semester="III">Kỳ III</button>
+                    <button class="tab-btn" data-semester="IV">Kỳ IV</button>
+                    <button class="tab-btn" data-semester="Tốt nghiệp">Tốt nghiệp</button>
+                </div>
+
+                <div class="action-buttons-group">
+                    <button id="btn-show-add-activity" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Thêm hoạt động đoàn
+                    </button>
+                </div>
+            </div>
+
+            <div class="search-filter-row">
+                <div class="search-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="text" id="activity-search-input"
+                        placeholder="Tìm kiếm theo tên hoạt động hoặc đơn vị tổ chức...">
+                </div>
+
+                <div class="filters-group">
+                    <div class="select-wrapper" style="width: 200px;">
+                        <select id="filter-activity-status">
+                            <option value="ALL">Tất cả trạng thái</option>
+                            <option value="Đã tham gia">Đã tham gia</option>
+                            <option value="Chưa tham gia">Chưa tham gia</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BẢNG DANH SÁCH HOẠT ĐỘNG -->
+        <main class="course-list-container">
+            <div class="table-responsive card">
+                <table class="course-table">
+                    <thead>
+                        <tr>
+                            <th width="110" class="text-center">Học Kỳ</th>
+                            <th width="105" class="text-center">Ngày đăng ký</th>
+                            <th>Tên hoạt động đoàn</th>
+                            <th width="170">Đơn vị tổ chức</th>
+                            <th width="110" class="text-center">Ngày tham gia</th>
+                            <th width="100" class="text-center">Minh chứng</th>
+                            <th width="130" class="text-center">Trạng thái</th>
+                            <th width="100" class="text-center">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activity-rows-container">
+                        <tr>
+                            <td colspan="8" class="empty-state">Không tìm thấy hoạt động nào.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- 7. TRANG QUẢN LÝ THI ĐUA KHEN THƯỞNG (AWARDS SCREEN) -->

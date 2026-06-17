@@ -1,0 +1,889 @@
+<!-- QUICK NAVIGATION DRAWER -->
+<div id="drawer-quick-nav" class="modal-overlay drawer-overlay">
+    <div class="drawer-content">
+        <!-- Header -->
+        <div class="drawer-header">
+            <div style="width: 100%;">
+                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                    <div class="drawer-title">MY PPU</div>
+                    <button id="btn-close-drawer" class="drawer-close-btn">&times;</button>
+                </div>
+
+                <!-- Beautiful profile card integrated into header -->
+                <div class="drawer-profile-card">
+                    <div class="drawer-profile-avatar" id="drawer-profile-avatar-char">-</div>
+                    <div class="drawer-profile-info">
+                        <div id="drawer-profile-name" class="drawer-profile-name">Đang tải...</div>
+                        <!-- <div id="drawer-profile-role" class="drawer-profile-role">Vai trò: --</div> -->
+                        <button id="drawer-btn-profile" class="drawer-profile-btn">Hồ sơ cá nhân</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Nav links -->
+        <div class="drawer-body">
+            <div id="drawer-nav-links" class="drawer-nav-container">
+                <!-- populated by JS -->
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL 1: TẠO HỒ SƠ HỌC VIÊN MỚI -->
+<div id="modal-add-user" class="modal-overlay">
+    <div class="modal-content card">
+        <div class="modal-header">
+            <h2>Tạo Hồ Sơ Học Viên Mới</h2>
+            <button class="btn-close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="form-add-user">
+                <div class="form-group">
+                    <label for="new-user-name">Họ và Tên học viên *</label>
+                    <input type="text" id="new-user-name" placeholder="Ví dụ: Nguyễn Văn A" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-user-id">Mã số sinh viên (MSSV) *</label>
+                    <input type="text" id="new-user-id" placeholder="Ví dụ: D31-12345" required>
+                    <small class="form-help">MSSV dùng làm định danh hồ sơ duy nhất trên SQLite</small>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Khởi tạo hồ sơ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 2: THÊM HỌC PHẦN TỰ CHỌN -->
+<div id="modal-add-course" class="modal-overlay">
+    <div class="modal-content card">
+        <div class="modal-header">
+            <h2 id="modal-course-title">Thêm Học Phần Tự Chọn / Tùy Chỉnh</h2>
+            <button class="btn-close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="form-add-course">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="custom-course-code">Mã Học Phần *</label>
+                        <input type="text" id="custom-course-code" placeholder="Ví dụ: TC.QS05" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="custom-course-name">Tên Học Phần *</label>
+                        <input type="text" id="custom-course-name" placeholder="Ví dụ: Lịch sử CAND chuyên sâu"
+                            required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="custom-course-credits">Số Tín Chỉ *</label>
+                        <input type="number" id="custom-course-credits" min="1" max="10" value="2" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="custom-course-hours">Số Tiết Học</label>
+                        <input type="number" id="custom-course-hours" min="0" value="39">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="custom-course-dept">Khoa / Bộ môn thực hiện</label>
+                        <input type="text" id="custom-course-dept" placeholder="Ví dụ: K.CSVT">
+                    </div>
+                    <div class="form-group">
+                        <label for="custom-course-semester">Đăng ký vào Học Kỳ *</label>
+                        <div class="select-wrapper">
+                            <select id="custom-course-semester" required>
+                                <option value="I">Học kỳ I</option>
+                                <option value="II">Học kỳ II</option>
+                                <option value="III">Học kỳ III</option>
+                                <option value="IV">Học kỳ IV</option>
+                                <option value="Tốt nghiệp">Giai đoạn Tốt nghiệp</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="custom-course-status">Trạng thái học tập *</label>
+                        <div class="select-wrapper">
+                            <select id="custom-course-status" required>
+                                <option value="Chưa học">Chưa học</option>
+                                <option value="Đang học">Đang học</option>
+                                <option value="Đã hoàn thành">Đã hoàn thành</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grades input section -->
+                <div id="custom-course-grades-section"
+                    style="display: none; border: 1px solid var(--gov-border); padding: 12px; border-radius: var(--radius-sm); background-color: var(--gov-green-soft-2); margin-top: 10px; flex-direction: column; gap: 8px;">
+                    <h4
+                        style="margin: 0 0 4px 0; font-size: 13px; color: var(--gov-green-dark); text-transform: uppercase; font-weight: 700; width: 100%;">
+                        Điểm số học phần (Hệ 10)</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; width: 100%;">
+                        <div class="form-group">
+                            <label for="custom-course-midterm" style="font-size: 11px;">Quá trình (30%)</label>
+                            <input type="number" id="custom-course-midterm" min="0" max="10" step="0.1"
+                                placeholder="Ví dụ: 8.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-course-exam" style="font-size: 11px;">Thi học phần (70%)</label>
+                            <input type="number" id="custom-course-exam" min="0" max="10" step="0.1"
+                                placeholder="Ví dụ: 7.0">
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-course-final" style="font-size: 11px;">Tổng kết (Ghi đè)</label>
+                            <input type="number" id="custom-course-final" min="0" max="10" step="0.1"
+                                placeholder="Ví dụ: 7.5">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Hủy</button>
+                    <button type="submit" id="btn-submit-course" class="btn btn-primary">Thêm học phần</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 3: THÊM / CHỈNH SỬA HOẠT ĐỘNG ĐOÀN -->
+<div id="modal-add-activity" class="modal-overlay">
+    <div class="modal-content card">
+        <div class="modal-header">
+            <h2 id="modal-activity-title">Đăng Ký Hoạt Động Đoàn Mới</h2>
+            <button class="btn-close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="form-add-activity" enctype="multipart/form-data">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="activity-reg-date">Ngày đăng ký *</label>
+                        <input type="date" id="activity-reg-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="activity-status">Trạng thái *</label>
+                        <div class="select-wrapper">
+                            <select id="activity-status" required>
+                                <option value="Chưa tham gia">Chưa tham gia</option>
+                                <option value="Đã tham gia">Đã tham gia</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="activity-name-input">Tên hoạt động đoàn *</label>
+                        <input type="text" id="activity-name-input"
+                            placeholder="Ví dụ: Ngày chủ nhật xanh, Hiến máu nhân đạo..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="activity-organizer">Đơn vị tổ chức *</label>
+                        <input type="text" id="activity-organizer" placeholder="Ví dụ: Đoàn trường PPU, Chi đoàn D31..."
+                            required>
+                    </div>
+                </div>
+
+                <div class="form-group" id="activity-participation-date-group" style="display: none;">
+                    <label for="activity-part-date">Ngày tham gia thực tế</label>
+                    <input type="date" id="activity-part-date">
+                    <small class="form-help" style="color: var(--text-secondary); font-size: 11px;">Chỉ nhập khi trạng
+                        thái là "Đã tham gia"</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="activity-proof">Hình ảnh minh chứng (Ảnh chụp quyết định, giấy chứng
+                        nhận...)</label>
+                    <input type="file" id="activity-proof" accept="image/*" class="file-input">
+                    <small class="form-help">Chọn tệp hình ảnh để tải lên làm minh chứng tham gia hoạt động</small>
+                </div>
+
+                <!-- Preview Image Area -->
+                <div id="activity-image-preview-container"
+                    style="display: none; margin-top: 10px; text-align: center; border: 1px solid var(--gov-border); padding: 8px; border-radius: 8px; background: var(--gov-green-soft-2);">
+                    <span
+                        style="font-size: 11px; font-weight: bold; color: var(--gov-green-dark); display: block; margin-bottom: 5px;">Xem
+                        trước ảnh minh chứng:</span>
+                    <img id="activity-image-preview" src="" alt="Proof Preview"
+                        style="max-height: 150px; max-width: 100%; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); object-fit: contain;">
+                    <div style="margin-top: 5px;">
+                        <button type="button" id="btn-remove-preview-image" class="btn btn-text-danger"
+                            style="font-size: 11px; padding: 2px 8px; text-transform: none; display: inline-flex; align-items: center; gap: 4px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>
+                            <span>Xóa ảnh minh chứng</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Hủy</button>
+                    <button type="submit" id="btn-submit-activity" class="btn btn-primary">Lưu hoạt động</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 3.5: THÊM / CHỈNH SỬA KHEN THƯỞNG -->
+<div id="modal-add-award" class="modal-overlay">
+    <div class="modal-content card">
+        <div class="modal-header">
+            <h2 id="modal-award-title">Khai Báo Khen Thưởng Mới</h2>
+            <button class="btn-close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="form-add-award" enctype="multipart/form-data">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="award-date-input">Ngày quyết định *</label>
+                        <input type="date" id="award-date-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="award-status">Trạng thái *</label>
+                        <div class="select-wrapper">
+                            <select id="award-status" required>
+                                <option value="Đã nhận">Đã nhận</option>
+                                <option value="Chưa nhận">Chưa nhận</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="award-name-input">Tên khen thưởng *</label>
+                    <input type="text" id="award-name-input"
+                        placeholder="Ví dụ: Giấy khen Học viên Giỏi, Bằng khen Đoàn cấp Tỉnh..." required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="award-body-input">Đơn vị khen thưởng / quyết định *</label>
+                        <input type="text" id="award-body-input"
+                            placeholder="Ví dụ: Hiệu trưởng trường PPU, Giám đốc Công an tỉnh..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="award-decision-input">Số quyết định</label>
+                        <input type="text" id="award-decision-input" placeholder="Ví dụ: 123/QĐ-T34 hoặc 456/QĐ-CAT">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="award-proof">Hình ảnh minh chứng (Quyết định khen thưởng, ảnh bằng khen...)</label>
+                    <input type="file" id="award-proof" accept="image/*" class="file-input">
+                    <small class="form-help">Chọn tệp hình ảnh để tải lên làm minh chứng khen thưởng</small>
+                </div>
+
+                <!-- Preview Image Area -->
+                <div id="award-image-preview-container"
+                    style="display: none; margin-top: 10px; text-align: center; border: 1px solid var(--gov-border); padding: 8px; border-radius: 8px; background: var(--gov-green-soft-2);">
+                    <span
+                        style="font-size: 11px; font-weight: bold; color: var(--gov-green-dark); display: block; margin-bottom: 5px;">Xem
+                        trước ảnh minh chứng:</span>
+                    <img id="award-image-preview" src="" alt="Award Proof Preview"
+                        style="max-height: 150px; max-width: 100%; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); object-fit: contain;">
+                    <div style="margin-top: 5px;">
+                        <button type="button" id="btn-remove-award-preview-image" class="btn btn-text-danger"
+                            style="font-size: 11px; padding: 2px 8px; text-transform: none; display: inline-flex; align-items: center; gap: 4px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>
+                            <span>Xóa ảnh minh chứng</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Hủy</button>
+                    <button type="submit" id="btn-submit-award" class="btn btn-primary">Lưu khen thưởng</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 4: XEM ẢNH MINH CHỨNG PHÓNG TO (LIGHTBOX) -->
+<div id="modal-image-lightbox" class="modal-overlay" style="background-color: rgba(0,0,0,0.85); z-index: 1000;">
+    <div
+        style="position: relative; max-width: 90vw; max-height: 90vh; margin: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+        <button class="btn-close-modal"
+            style="position: absolute; top: 15px; right: 20px; color: white; font-size: 36px; background: transparent; border: none; cursor: pointer; padding: 5px; line-height: 1; z-index: 1010;">&times;</button>
+        <img id="lightbox-image" src="" alt="Proof Image Large"
+            style="max-width: 90%; max-height: 80vh; object-fit: contain; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        <div id="lightbox-caption"
+            style="color: white; margin-top: 15px; font-size: 15px; font-weight: 600; text-align: center; font-family: var(--font-primary); padding: 0 20px;">
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 5: QUẢN LÝ TÀI KHOẢN (ADMIN) -->
+<div id="modal-account" class="modal-overlay">
+    <div class="modal-content card">
+        <div class="modal-header">
+            <h2 id="modal-account-title">Cấp tài khoản mới</h2>
+            <button class="btn-close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="form-account">
+                <input type="hidden" id="account-user-id" value="">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="account-name">Họ và Tên *</label>
+                        <input type="text" id="account-name" placeholder="Ví dụ: Nguyễn Văn A" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="account-student-id">MSSV (Mã đăng nhập) *</label>
+                        <input type="text" id="account-student-id" placeholder="Ví dụ: D31-12345"
+                            style="display: none;">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="account-username">Tên đăng nhập (MSSV) *</label>
+                        <input type="text" id="account-username" placeholder="Ví dụ: D31-12345" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="account-password">Mật khẩu *</label>
+                        <input type="text" id="account-password" placeholder="Ví dụ: 123456" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="account-rank">Cấp bậc</label>
+                        <input type="text" id="account-rank" placeholder="Ví dụ: Đại úy">
+                    </div>
+                    <div class="form-group">
+                        <label for="account-position">Chức vụ</label>
+                        <input type="text" id="account-position" placeholder="Ví dụ: Trưởng Bộ môn">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="account-email">Email</label>
+                        <input type="email" id="account-email" placeholder="Ví dụ: nva@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="account-phone">Số điện thoại</label>
+                        <input type="text" id="account-phone" placeholder="Ví dụ: 0987654321">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="account-role">Vai trò *</label>
+                        <div class="select-wrapper">
+                            <select id="account-role" required>
+                                <option value="student">Học viên</option>
+                                <option value="lecturer_homeroom">Giảng viên chủ nhiệm (GVCN)</option>
+                                <option value="lecturer_department">Giảng viên bộ môn / khoa</option>
+                                <option value="admin">Quản trị viên</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="account-status">Trạng thái tài khoản *</label>
+                        <div class="select-wrapper">
+                            <select id="account-status" required>
+                                <option value="1">Hoạt động</option>
+                                <option value="0">Bị khóa</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="group-account-class">
+                    <label id="label-account-class" for="account-class-select">Lớp học</label>
+                    <input type="hidden" id="account-class" value="">
+                    <div id="container-class-select">
+                        <div class="select-wrapper">
+                            <select id="account-class-select">
+                                <option value="">Chưa có lớp học nào</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="wrapper-class-checkboxes" style="display: none; flex-direction: column; gap: 8px;">
+                        <input type="text" id="search-class-checkboxes" placeholder="Tìm kiếm lớp học..."
+                            style="padding: 6px 12px; font-size: 13px; border: 1px solid var(--gov-border); border-radius: 4px;">
+                        <div id="container-class-checkboxes"
+                            style="display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; border: 1px solid var(--gov-border); border-radius: 8px; background: var(--gov-green-soft-2); max-height: 200px; overflow-y: auto;">
+                            <!-- Checkboxes rendered dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="group-account-department" style="display: none; margin-top: 15px;">
+                    <label for="account-department-select">Khoa / Bộ môn phụ trách *</label>
+                    <div class="select-wrapper">
+                        <select id="account-department-select">
+                            <option value="K.LLCT">Khoa Lý luận chính trị</option>
+                            <option value="K.Luật">Khoa Luật</option>
+                            <option value="K.NVCB">Khoa Nghiệp vụ cơ bản</option>
+                            <option value="K.NN-TH">Khoa Ngoại ngữ - Tin học</option>
+                            <option value="K.CSVT">Khoa Cảnh sát vũ trang</option>
+                            <option value="K.KTHS">Khoa Kỹ thuật hình sự</option>
+                            <option value="K.CSGT">Khoa Cảnh sát giao thông</option>
+                            <option value="K.THAHS">Khoa Thi hành án hình sự</option>
+                            <option value="K.QLHC">Khoa Quản lý hành chính</option>
+                            <option value="K. NV ĐTHS">Khoa Nghiệp vụ Điều tra hình sự</option>
+                            <option value="HS/KT/MT">Bộ môn Hồ sơ - Kỹ thuật - Môi trường</option>
+                            <option value="Khác">Bộ môn Khác</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu tài khoản</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 6: THÊM LỚP HỌC (ADMIN) -->
+<div id="modal-class" class="modal-overlay">
+    <div class="modal-content card">
+        <div class="modal-header">
+            <h2 id="modal-class-title">Thêm Lớp Học Mới</h2>
+            <button class="btn-close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="form-class">
+                <input type="hidden" id="edit-class-id" value="">
+                <div class="form-group">
+                    <label for="new-class-name">Tên lớp học *</label>
+                    <input type="text" id="new-class-name" placeholder="Ví dụ: D31-01, D31-02..." required>
+                    <small class="form-help">Nhập tên lớp học muốn tạo/sửa</small>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label for="new-class-curriculum">File Kế hoạch học tập (Excel)</label>
+                    <div class="select-wrapper">
+                        <select id="new-class-curriculum">
+                            <option value="">-- Mặc định (Sử dụng courses.json) --</option>
+                        </select>
+                    </div>
+                    <small class="form-help">Lựa chọn cấu hình khung chương trình đào tạo áp dụng cho sinh viên lớp
+                        này.</small>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Giảng viên chủ nhiệm</label>
+                    <small class="form-help" style="display:block; margin-bottom:8px;">Chọn các giảng viên chủ nhiệm
+                        cho lớp này (nếu có)</small>
+                    <input type="text" id="search-lecturer-checkboxes" placeholder="Tìm kiếm giảng viên..."
+                        style="margin-bottom: 8px; padding: 6px 12px; font-size: 13px; border: 1px solid var(--gov-border); border-radius: 4px; width: 100%;">
+                    <div id="container-lecturer-checkboxes"
+                        style="display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; border: 1px solid var(--gov-border); border-radius: 8px; background: var(--gov-green-soft-2); max-height: 200px; overflow-y: auto;">
+                        <!-- Checkboxes rendered dynamically -->
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary" id="btn-submit-class">Thêm lớp học</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 6.5: XEM HỒ SƠ GIẢNG VIÊN (ADMIN) -->
+<div id="modal-lecturer-profile" class="modal-overlay">
+    <div class="modal-content card" style="max-width: 600px;">
+        <div class="modal-header">
+            <h2>Hồ Sơ Giảng Viên</h2>
+            <button class="btn-close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                <div id="lec-profile-avatar"
+                    style="width: 60px; height: 60px; border-radius: 50%; background: var(--gov-green-soft-2); color: var(--gov-green-dark); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold;">
+                    GV</div>
+                <div>
+                    <h3 id="lec-profile-name" style="margin: 0; color: var(--text-primary); font-size: 18px;"></h3>
+                    <p id="lec-profile-id"
+                        style="margin: 5px 0 0; color: var(--text-secondary); font-size: 14px; font-family: monospace;">
+                    </p>
+                </div>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; font-size: 13px; color: var(--text-secondary);">
+                <div><strong>Cấp bậc:</strong> <span id="lec-profile-rank">--</span></div>
+                <div><strong>Chức vụ:</strong> <span id="lec-profile-position">--</span></div>
+                <div><strong>Email:</strong> <span id="lec-profile-email">--</span></div>
+                <div><strong>SĐT:</strong> <span id="lec-profile-phone">--</span></div>
+            </div>
+
+            <h4 style="margin: 0 0 10px; font-size: 15px; color: var(--text-primary);">Các lớp đang chủ nhiệm (<span
+                    id="lec-profile-count">0</span>)</h4>
+            <div id="lec-profile-classes-container"
+                style="display: flex; flex-wrap: wrap; gap: 8px; max-height: 300px; overflow-y: auto; padding-right: 5px;">
+                <!-- Tags rendered here -->
+            </div>
+
+            <div class="modal-actions" style="margin-top: 20px;">
+                <button type="button" class="btn btn-secondary btn-close-modal" style="width: 100%;">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 6.6: THÔNG TIN CÁ NHÂN -->
+<div id="modal-personal-profile" class="modal-overlay">
+    <div class="modal-content card" style="max-width: 460px; padding: 0; overflow: hidden;">
+        <div class="modal-header"
+            style="background: linear-gradient(135deg, var(--gov-green-dark), var(--gov-green)); color: white; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center;">
+            <h2 style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 18px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                Hồ Sơ Cá Nhân
+            </h2>
+            <button class="btn-close-modal"
+                style="background: transparent; border: none; font-size: 26px; color: white; opacity: 0.8; cursor: pointer; line-height: 1; padding: 0;">&times;</button>
+        </div>
+
+        <div class="modal-body" style="padding: 20px; background: #f8fafc;">
+            <!-- 1. VIEW MODE (Mặc định) -->
+            <div id="profile-view-mode">
+                <div
+                    style="display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px;">
+                    <div class="profile-large-avatar" id="personal-avatar-char">-</div>
+                    <h3 id="personal-view-name"
+                        style="margin: 12px 0 4px 0; color: var(--gov-ink); font-size: 18px; font-weight: 800;">--</h3>
+                    <p id="personal-view-role"
+                        style="margin: 0; color: var(--text-secondary); font-size: 13px; font-weight: 500;">--</p>
+                </div>
+
+                <div class="profile-info-grid">
+                    <div class="profile-info-row">
+                        <span class="profile-info-label">MSSV / Tên đăng nhập</span>
+                        <span class="profile-info-value" id="personal-view-id">--</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span class="profile-info-label">Cấp bậc</span>
+                        <span class="profile-info-value" id="personal-view-rank">--</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span class="profile-info-label">Chức vụ</span>
+                        <span class="profile-info-value" id="personal-view-position">--</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span class="profile-info-label">Email liên hệ</span>
+                        <span class="profile-info-value" id="personal-view-email">--</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span class="profile-info-label">Số điện thoại</span>
+                        <span class="profile-info-value" id="personal-view-phone">--</span>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px;">
+                    <button id="btn-edit-profile-trigger" class="btn btn-primary"
+                        style="padding: 9px; font-weight: 600; font-size: 12px; gap: 6px; display: flex; align-items: center; justify-content: center;">
+                        ✏️ Sửa thông tin
+                    </button>
+                    <button id="btn-change-password-trigger" class="btn btn-secondary"
+                        style="padding: 9px; font-weight: 600; font-size: 12px; gap: 6px; display: flex; align-items: center; justify-content: center;">
+                        🔑 Đổi mật khẩu
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. EDIT PROFILE MODE (Ẩn mặc định) -->
+            <div id="profile-edit-mode" style="display: none;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+                    <h3 style="margin: 0; font-size: 14px; color: var(--gov-green-dark); font-weight: 800;">Chỉnh sửa
+                        thông tin</h3>
+                    <button type="button" id="btn-back-to-view-1" class="btn btn-secondary"
+                        style="padding: 4px 8px; font-size: 11px; font-weight: 600;">← Quay lại</button>
+                </div>
+                <form id="form-personal-profile">
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label
+                            style="color: var(--gov-text-light); font-size: 12px; font-weight: 600; margin-bottom: 4px; display: block;">Họ
+                            và tên</label>
+                        <input type="text" id="personal-name" disabled
+                            style="background-color: #f1f5f9; border-color: #e2e8f0; font-weight: 600; color: var(--text-secondary); width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label
+                            style="color: var(--gov-text-light); font-size: 12px; font-weight: 600; margin-bottom: 4px; display: block;">MSSV
+                            / Tên đăng nhập</label>
+                        <input type="text" id="personal-id" disabled
+                            style="background-color: #f1f5f9; border-color: #e2e8f0; font-weight: 600; color: var(--text-secondary); width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                    </div>
+                    <div class="form-row"
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                        <div class="form-group">
+                            <label for="personal-rank"
+                                style="color: var(--gov-text-light); font-size: 12px; font-weight: 600; margin-bottom: 4px; display: block;">Cấp
+                                bậc</label>
+                            <input type="text" id="personal-rank" placeholder="Ví dụ: Đại úy"
+                                style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                        </div>
+                        <div class="form-group">
+                            <label for="personal-position"
+                                style="color: var(--gov-text-light); font-size: 12px; font-weight: 600; margin-bottom: 4px; display: block;">Chức
+                                vụ</label>
+                            <input type="text" id="personal-position" placeholder="Ví dụ: Lớp trưởng"
+                                style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label for="personal-email"
+                            style="color: var(--gov-text-light); font-size: 12px; font-weight: 600; margin-bottom: 4px; display: block;">Email
+                            liên hệ</label>
+                        <input type="email" id="personal-email" placeholder="Ví dụ: user@example.com"
+                            style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="personal-phone"
+                            style="color: var(--gov-text-light); font-size: 12px; font-weight: 600; margin-bottom: 4px; display: block;">Số
+                            điện thoại</label>
+                        <input type="text" id="personal-phone" placeholder="Ví dụ: 0987654321"
+                            style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                    </div>
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; padding: 10px; font-weight: 600; border-radius: 6px;">
+                        Lưu thông tin
+                    </button>
+                </form>
+            </div>
+
+            <!-- 3. CHANGE PASSWORD MODE (Ẩn mặc định) -->
+            <div id="profile-password-mode" style="display: none;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+                    <h3 style="margin: 0; font-size: 14px; color: var(--accent-red); font-weight: 800;">Đổi mật khẩu
+                    </h3>
+                    <button type="button" id="btn-back-to-view-2" class="btn btn-secondary"
+                        style="padding: 4px 8px; font-size: 11px; font-weight: 600;">← Quay lại</button>
+                </div>
+                <form id="form-change-password">
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label for="personal-current-password"
+                            style="color: var(--gov-text-light); font-size: 12px; font-weight: 600; margin-bottom: 4px; display: block;">Mật
+                            khẩu hiện tại <span style="color:red">*</span></label>
+                        <input type="password" id="personal-current-password" required
+                            placeholder="Nhập mật khẩu đang sử dụng"
+                            style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label for="personal-new-password"
+                            style="color: var(--gov-text-light); font-size: 12px; font-weight: 600; margin-bottom: 4px; display: block;">Mật
+                            khẩu mới <span style="color:red">*</span></label>
+                        <input type="password" id="personal-new-password" required placeholder="Nhập mật khẩu mới"
+                            style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="personal-confirm-password"
+                            style="color: var(--gov-text-light); font-size: 12px; font-weight: 600; margin-bottom: 4px; display: block;">Xác
+                            nhận mật khẩu mới <span style="color:red">*</span></label>
+                        <input type="password" id="personal-confirm-password" required
+                            placeholder="Nhập lại mật khẩu mới"
+                            style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                    </div>
+                    <button type="submit" class="btn btn-danger"
+                        style="width: 100%; padding: 10px; font-weight: 600; border-radius: 6px;">
+                        Cập nhật mật khẩu
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- MODAL 7: HƯỚNG DẪN SỬ DỤNG (QUICK HELP) -->
+<div id="modal-quick-help" class="modal-overlay">
+    <div class="modal-content card" style="max-width: 600px;">
+        <div class="modal-header">
+            <h2>Hướng dẫn sử dụng MY PPU</h2>
+            <button class="btn-close-modal">&times;</button>
+        </div>
+        <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+            <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.8;">
+                <h3 style="font-size: 15px; color: var(--gov-green-dark); margin-bottom: 10px;">📘 Giới thiệu</h3>
+                <p>MY PPU là hệ thống quản lý học tập cá nhân dành cho học viên Đại học Cảnh sát Nhân dân, hỗ trợ
+                    theo dõi toàn bộ chương trình đào tạo 84 tín chỉ.</p>
+
+                <h3 style="font-size: 15px; color: var(--gov-green-dark); margin: 15px 0 10px;">🔑 Đăng nhập</h3>
+                <p>Sử dụng tên đăng nhập (MSSV) và mật khẩu được cấp bởi quản trị viên để truy cập hệ thống.</p>
+
+                <h3 style="font-size: 15px; color: var(--gov-green-dark); margin: 15px 0 10px;">📚 Các phân hệ chính
+                </h3>
+                <ul style="padding-left: 20px;">
+                    <li><strong>Kế hoạch học tập:</strong> Quản lý trạng thái từng học phần theo kỳ</li>
+                    <li><strong>Kết quả & Điểm số:</strong> Nhập điểm, tra cứu GPA, giả lập GPA mục tiêu</li>
+                    <li><strong>Công tác Đoàn:</strong> Ghi nhận hoạt động đoàn, tải minh chứng</li>
+                    <li><strong>Thi đua Khen thưởng:</strong> Quản lý danh hiệu, bằng khen</li>
+                    <li><strong>Thời khóa biểu:</strong> Tra cứu lịch học theo tuần, ghim lớp</li>
+                </ul>
+
+                <h3 style="font-size: 15px; color: var(--gov-green-dark); margin: 15px 0 10px;">💾 Xuất/Nhập dữ liệu
+                </h3>
+                <p>Sử dụng chức năng Xuất JSON để sao lưu dữ liệu và Nhập JSON để khôi phục khi cần thiết.</p>
+
+                <h3 style="font-size: 15px; color: var(--gov-green-dark); margin: 15px 0 10px;">❓ Hỗ trợ</h3>
+                <p>Liên hệ quản trị viên hệ thống nếu gặp vấn đề trong quá trình sử dụng.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 8: THÊM / SỬA LỊCH TRỰC GÁC -->
+<div id="modal-add-duty" class="modal-overlay">
+    <div class="modal-content card">
+        <div class="modal-header">
+            <h2 id="modal-duty-title">Xếp Lịch Trực Gác Mới</h2>
+            <button class="btn-close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="form-add-duty">
+                <input type="hidden" id="duty-schedule-id" value="">
+
+                <div class="form-group">
+                    <label for="duty-student-id">MSSV Học viên trực gác *</label>
+                    <input type="text" id="duty-student-id" placeholder="Nhập MSSV học viên (ví dụ: PPU001)" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="duty-date-input">Ngày trực gác *</label>
+                        <input type="date" id="duty-date-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="duty-shift-input">Ca trực gác *</label>
+                        <div class="select-wrapper">
+                            <select id="duty-shift-input" required>
+                                <option value="Ca 1 (06:00 - 08:00)">Ca 1 (06:00 - 08:00)</option>
+                                <option value="Ca 2 (08:00 - 12:00)">Ca 2 (08:00 - 12:00)</option>
+                                <option value="Ca 3 (12:00 - 14:00)">Ca 3 (12:00 - 14:00)</option>
+                                <option value="Ca 4 (14:00 - 18:00)">Ca 4 (14:00 - 18:00)</option>
+                                <option value="Ca 5 (18:00 - 22:00)">Ca 5 (18:00 - 22:00)</option>
+                                <option value="Ca 6 (22:00 - 02:00)">Ca 6 (22:00 - 02:00)</option>
+                                <option value="Ca 7 (02:00 - 06:00)">Ca 7 (02:00 - 06:00)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="duty-location-input">Vị trí trực gác *</label>
+                    <input type="text" id="duty-location-input"
+                        placeholder="Ví dụ: Cổng số 1, Vọng gác số 3, Giảng đường..." required>
+                </div>
+
+                <div class="form-group" id="duty-status-group" style="display: none;">
+                    <label for="duty-status-input">Trạng thái phê duyệt</label>
+                    <div class="select-wrapper">
+                        <select id="duty-status-input">
+                            <option value="Chờ phê duyệt">Chờ phê duyệt</option>
+                            <option value="Đã duyệt">Đã duyệt</option>
+                            <option value="Từ chối">Từ chối</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Hủy</button>
+                    <button type="submit" id="btn-submit-duty" class="btn btn-primary">Lưu lịch gác</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 9: ĐĂNG KÝ RA VÀO CỔNG -->
+<div id="modal-add-gate" class="modal-overlay">
+    <div class="modal-content card">
+        <div class="modal-header">
+            <h2 id="modal-gate-title">Đăng Ký Ra Vào Cổng</h2>
+            <button class="btn-close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="form-add-gate">
+                <input type="hidden" id="gate-pass-id" value="">
+
+                <div class="form-group">
+                    <label for="gate-student-id">MSSV Học viên ra ngoài *</label>
+                    <input type="text" id="gate-student-id" placeholder="Nhập MSSV học viên (ví dụ: PPU001)" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="gate-exit-date-input">Ngày ra ngoài *</label>
+                    <input type="date" id="gate-exit-date-input" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gate-expected-exit-time-input">Giờ ra dự kiến *</label>
+                        <input type="time" id="gate-expected-exit-time-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gate-expected-return-time-input">Giờ vào dự kiến *</label>
+                        <input type="time" id="gate-expected-return-time-input" required>
+                    </div>
+                </div>
+
+                <div class="form-row" id="gate-actual-times-group" style="display: none;">
+                    <div class="form-group">
+                        <label for="gate-actual-exit-time-input">Giờ ra thực tế</label>
+                        <input type="time" id="gate-actual-exit-time-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="gate-actual-return-time-input">Giờ vào thực tế</label>
+                        <input type="time" id="gate-actual-return-time-input">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="gate-reason-input">Lý do ra ngoài *</label>
+                    <input type="text" id="gate-reason-input"
+                        placeholder="Ví dụ: Tranh thủ cuối tuần, Khám bệnh, Việc gia đình..." required>
+                </div>
+
+                <div class="form-group" id="gate-status-group" style="display: none;">
+                    <label for="gate-status-input">Trạng thái phê duyệt</label>
+                    <div class="select-wrapper">
+                        <select id="gate-status-input">
+                            <option value="Chờ phê duyệt">Chờ phê duyệt</option>
+                            <option value="Đã duyệt">Đã duyệt</option>
+                            <option value="Từ chối">Từ chối</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Hủy</button>
+                    <button type="submit" id="btn-submit-gate" class="btn btn-primary">Lưu đăng ký</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- NOTIFICATION SYSTEM -->
+<div id="toast-container" class="toast-container"></div>
