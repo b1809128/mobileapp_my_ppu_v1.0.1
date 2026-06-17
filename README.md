@@ -215,4 +215,4 @@ Hệ thống được lập trình để tự động tạo dữ liệu mẫu c�
 - **SQLite Database**: SQLite được tích hợp sẵn giúp hệ thống hoạt động hoàn toàn độc lập, gọn nhẹ, không yêu cầu cài đặt và vận hành các hệ quản trị cơ sở dữ liệu phức tạp. Cơ chế `PRAGMA foreign_keys = ON;` được kích hoạt ở mỗi kết nối để đảm bảo tính toàn vẹn dữ liệu (ví dụ: xóa học viên sẽ tự động xóa sạch bảng điểm, hoạt động Đoàn và khen thưởng liên quan nhờ ràng buộc `ON DELETE CASCADE`).
 - **Cơ chế Override chương trình học**: Khung chương trình đào tạo mặc định được lưu dưới dạng file JSON. Khi Admin chỉnh sửa chương trình học thông qua giao diện Quản lý Chương trình đào tạo và lưu lại, hệ thống sẽ lưu thông tin này vào tệp cấu hình JSON tương ứng (ví dụ: `data/courses.json` hoặc file tương ứng lớp học). Điều này cho phép dễ dàng phân tách và tùy chỉnh chương trình học mà không cần can thiệp vào mã nguồn Python hay SQL.
 
-# created_3/6/2026# mobileapp_my_ppu_v1.0.1
+# created_3/6/2026# mobileapp_mobileapp_my_ppu_v1.0.1.1

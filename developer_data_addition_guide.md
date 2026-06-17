@@ -24,7 +24,7 @@ flowchart TD
 
 ### Bước 1: Khai báo Schema & Migration CSDL (`core/database.py`)
 
-Hệ thống sử dụng SQLite làm hệ quản trị cơ sở dữ liệu chính. Khi thêm một bảng dữ liệu hoặc cột mới, cần cập nhật tệp [core/database.py](file:///Users/quochuy/QH_Code/PPU_SYSTEM/my_ppu_v1.0/core/database.py).
+Hệ thống sử dụng SQLite làm hệ quản trị cơ sở dữ liệu chính. Khi thêm một bảng dữ liệu hoặc cột mới, cần cập nhật tệp [core/database.py](file:///Users/quochuy/QH_Code/PPU_SYSTEM/mobileapp_my_ppu_v1.0.1/core/database.py).
 
 #### A. Tạo bảng mới:
 Thêm câu lệnh `CREATE TABLE IF NOT EXISTS` bên trong hàm `_create_tables(cursor)`:
@@ -66,7 +66,7 @@ def _run_migrations(cursor: sqlite3.Cursor) -> None:
 
 ### Bước 2: Nạp Dữ liệu Mẫu / Khởi tạo mặc định (`core/seed.py`)
 
-Nếu tính năng mới cần dữ liệu mẫu khởi tạo lúc chạy hệ thống lần đầu, hãy cập nhật [core/seed.py](file:///Users/quochuy/QH_Code/PPU_SYSTEM/my_ppu_v1.0/core/seed.py):
+Nếu tính năng mới cần dữ liệu mẫu khởi tạo lúc chạy hệ thống lần đầu, hãy cập nhật [core/seed.py](file:///Users/quochuy/QH_Code/PPU_SYSTEM/mobileapp_my_ppu_v1.0.1/core/seed.py):
 1. Viết một hàm chèn dữ liệu mẫu nếu bảng đó rỗng.
 2. Gọi hàm đó bên trong hàm tổng thể `seed_all(cursor)`.
 
@@ -124,7 +124,7 @@ def get_guard_schedules():
 
 Để Flask nhận diện và nạp các endpoints mới, ta thực hiện đăng ký ở cả file cấu trúc và file chạy chính:
 
-#### A. Khai báo Blueprint trong [routes/__init__.py](file:///Users/quochuy/QH_Code/PPU_SYSTEM/my_ppu_v1.0/routes/__init__.py):
+#### A. Khai báo Blueprint trong [routes/__init__.py](file:///Users/quochuy/QH_Code/PPU_SYSTEM/mobileapp_my_ppu_v1.0.1/routes/__init__.py):
 ```python
 from .schedule import schedule_bp
 from .duty_gate import duty_gate_bp  # Import blueprint mới
@@ -135,7 +135,7 @@ __all__ = [
 ]
 ```
 
-#### B. Đăng ký Blueprint trong [app.py](file:///Users/quochuy/QH_Code/PPU_SYSTEM/my_ppu_v1.0/app.py):
+#### B. Đăng ký Blueprint trong [app.py](file:///Users/quochuy/QH_Code/PPU_SYSTEM/mobileapp_my_ppu_v1.0.1/app.py):
 ```python
 from routes import schedule_bp, users_bp, duty_gate_bp # Import từ package routes
 
@@ -159,7 +159,7 @@ Tạo tệp HTML màn hình trong thư mục `templates/partials/screens/` (Ví 
 </div>
 ```
 
-#### B. Tải màn hình vào trang chính [templates/index.html](file:///Users/quochuy/QH_Code/PPU_SYSTEM/my_ppu_v1.0/templates/index.html):
+#### B. Tải màn hình vào trang chính [templates/index.html](file:///Users/quochuy/QH_Code/PPU_SYSTEM/mobileapp_my_ppu_v1.0.1/templates/index.html):
 ```html
     {# ── CÁC MÀN HÌNH CHÍNH ── #}
     {% include 'partials/screens/welcome.html' %}
@@ -167,7 +167,7 @@ Tạo tệp HTML màn hình trong thư mục `templates/partials/screens/` (Ví 
 ```
 
 #### C. Bổ sung Modal tương tác (nếu có):
-Nếu cần hiển thị hộp thoại pop-up để điền form (thêm/sửa dữ liệu), hãy viết modal đó vào [templates/partials/modals/modals_all.html](file:///Users/quochuy/QH_Code/PPU_SYSTEM/my_ppu_v1.0/templates/partials/modals/modals_all.html):
+Nếu cần hiển thị hộp thoại pop-up để điền form (thêm/sửa dữ liệu), hãy viết modal đó vào [templates/partials/modals/modals_all.html](file:///Users/quochuy/QH_Code/PPU_SYSTEM/mobileapp_my_ppu_v1.0.1/templates/partials/modals/modals_all.html):
 ```html
 <!-- Modal Thêm Lịch Trực Gác -->
 <div id="modal-add-duty" class="modal">
@@ -185,7 +185,7 @@ Nếu cần hiển thị hộp thoại pop-up để điền form (thêm/sửa d�
 
 ### Bước 6: Khai báo API Client-side (`static/js/api.js`)
 
-Cập nhật thư viện AJAX gọi API lên Backend tại [static/js/api.js](file:///Users/quochuy/QH_Code/PPU_SYSTEM/my_ppu_v1.0/static/js/api.js). Thêm các hàm fetch dữ liệu vào đối tượng toàn cục `API`:
+Cập nhật thư viện AJAX gọi API lên Backend tại [static/js/api.js](file:///Users/quochuy/QH_Code/PPU_SYSTEM/mobileapp_my_ppu_v1.0.1/static/js/api.js). Thêm các hàm fetch dữ liệu vào đối tượng toàn cục `API`:
 
 ```javascript
 const API = {
@@ -215,17 +215,17 @@ const API = {
 1. Tạo file JavaScript mới trong `static/js/modules/` (Ví dụ: `static/js/modules/duty_gate.js`).
 2. Viết hàm thiết lập sự kiện như `setupDutyGateEventListeners()` để gắn sự kiện click cho các nút và submit cho form.
 3. Viết hàm render dữ liệu ra bảng từ kết quả gọi API.
-4. Đăng ký module JS mới vào [templates/partials/_scripts.html](file:///Users/quochuy/QH_Code/PPU_SYSTEM/my_ppu_v1.0/templates/partials/_scripts.html):
+4. Đăng ký module JS mới vào [templates/partials/_scripts.html](file:///Users/quochuy/QH_Code/PPU_SYSTEM/mobileapp_my_ppu_v1.0.1/templates/partials/_scripts.html):
    ```html
        <script src="/static/js/modules/duty_gate.js?v=1"></script>
    ```
-5. Liên kết sự kiện chuyển hướng trang trong [static/js/app.js](file:///Users/quochuy/QH_Code/PPU_SYSTEM/my_ppu_v1.0/static/js/app.js) để khi nhấn menu điều hướng hoặc card Trang chủ, hàm hiển thị màn hình `showScreen('duty-gate-screen')` được gọi, đồng thời kích hoạt các hàm tải dữ liệu ban đầu.
+5. Liên kết sự kiện chuyển hướng trang trong [static/js/app.js](file:///Users/quochuy/QH_Code/PPU_SYSTEM/mobileapp_my_ppu_v1.0.1/static/js/app.js) để khi nhấn menu điều hướng hoặc card Trang chủ, hàm hiển thị màn hình `showScreen('duty-gate-screen')` được gọi, đồng thời kích hoạt các hàm tải dữ liệu ban đầu.
 
 ---
 
 ### Bước 8: Cấu hình Đóng gói Ứng dụng (`MyPPU.spec`)
 
-Do ứng dụng được đóng gói thành phần mềm chạy offline độc lập bằng **PyInstaller**, ta cần cập nhật tệp [MyPPU.spec](file:///Users/quochuy/QH_Code/PPU_SYSTEM/my_ppu_v1.0/MyPPU.spec) để trình biên dịch đóng gói đầy đủ:
+Do ứng dụng được đóng gói thành phần mềm chạy offline độc lập bằng **PyInstaller**, ta cần cập nhật tệp [MyPPU.spec](file:///Users/quochuy/QH_Code/PPU_SYSTEM/mobileapp_my_ppu_v1.0.1/MyPPU.spec) để trình biên dịch đóng gói đầy đủ:
 
 1. Thêm tên các Blueprint Python mới vào mảng `hiddenimports` để PyInstaller theo dõi được các import động của Flask:
    ```python
